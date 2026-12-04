@@ -172,6 +172,11 @@ textarea.in{resize:none;min-height:64px}
 .recipe ul,.recipe ol{padding-left:20px;font-size:14px;line-height:1.55}
 .recipe li{margin-bottom:5px}
 .recipe ul.tips{color:var(--muted)}
+.dpick{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+.dpick select{flex:1;min-width:0;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;font-weight:600;font-size:15px}
+.dtick{width:auto;height:auto;padding:0 14px;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.dtick.on{background:var(--good);border-color:var(--good);color:#fff}
+.rgrp{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);margin:18px 0 0}
 .rmacro{font-size:13px;font-weight:600;color:var(--good);margin-top:6px}
 
 .pl{text-align:center;padding:22px 18px}
@@ -394,7 +399,7 @@ select.in{background-image:none}
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 4 Dec 2026 (new Diet tab). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 4 Dec 2026 (more recipes, meal dropdowns). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -1260,18 +1265,27 @@ const SLOTS = [
   {k:'pre',title:'Pre-workout',when:'Before training, optional',opts:[
     {v:'banana',n:'Banana',kcal:105,p:1,lines:['1 banana','Water, black coffee optional']},
     {v:'dates',n:'2 dates',kcal:133,p:1,lines:['2 Medjool dates','Water, black coffee optional']}]},
-  {k:'bfast',title:'Breakfast',when:'After training',opts:[
+  {k:'bfast',title:'Breakfast',when:'After training',drop:1,opts:[
     {v:'patty',n:'Eggs + patty',kcal:670,p:47,lines:['4 eggs, 1 level tsp butter or oil spray','1 beef burger patty (about 115g)','4 gherkins','2 fruit']},
-    {v:'salmon',n:'Eggs + salmon',kcal:650,p:50,lines:['4 eggs, 1 level tsp butter or oil spray','115g salmon fillet','4 gherkins','2 fruit'],note:'Up to 4 times a week'}]},
-  {k:'lunch',title:'Lunch',when:'Midday',opts:[
+    {v:'salmon',n:'Eggs + salmon',kcal:650,p:50,lines:['4 eggs, 1 level tsp butter or oil spray','115g salmon fillet','4 gherkins','2 fruit'],note:'Up to 4 times a week'},
+    {v:'steakeggs',n:'Steak + eggs',kcal:650,p:58,recipe:'steakeggs',lines:['150g sirloin, 3 eggs, 1 tsp butter','2 fruit']},
+    {v:'burrito',n:'Breakfast burrito',kcal:640,p:44,recipe:'burrito',lines:['Large wrap, 3 eggs + 100g egg whites scrambled','30g light cheddar, salsa, 1 fruit']},
+    {v:'shakshuka',n:'Shakshuka',kcal:640,p:48,recipe:'shakshuka',lines:['4 eggs baked in spiced tomato and pepper sauce','Light feta, Greek yoghurt, 1 slice sourdough']}]},
+  {k:'lunch',title:'Lunch',when:'Midday',drop:1,opts:[
     {v:'shake',n:'Shake',kcal:660,p:56,recipe:'shake',lines:['1.5 scoops whey, 50g oats, 250ml skimmed milk','1 banana, 16g peanut butter, blended']},
-    {v:'pancakes',n:'Protein pancakes',kcal:665,p:65,recipe:'pancakes',lines:['50g oats, 1.5 scoops whey, 1 egg, 100g egg whites, 1 banana','Topped with 100g Greek yoghurt and berries']}]},
-  {k:'dinner',title:'Dinner',when:'Evening',opts:[
+    {v:'pancakes',n:'Protein pancakes',kcal:665,p:65,recipe:'pancakes',lines:['50g oats, 1.5 scoops whey, 1 egg, 100g egg whites, 1 banana','Topped with 100g Greek yoghurt and berries']},
+    {v:'oats',n:'Overnight protein oats',kcal:640,p:60,recipe:'oats',lines:['50g oats, 1.5 scoops whey, 150g Greek yoghurt, skimmed milk','Berries and a banana, made the night before']},
+    {v:'bowl',n:'Chicken rice bowl',kcal:610,p:60,recipe:'bowl',lines:['150g cooked chicken, ½ pack basmati rice, edamame','Soy and sweet chilli, cucumber, sesame']}]},
+  {k:'dinner',title:'Dinner',when:'Evening',drop:1,opts:[
     {v:'steak',n:'Steak',kcal:550,p:55,recipe:'steak',lines:['230g sirloin, weighed raw','1 level tsp butter (5g)','2 fruit']},
     {v:'pizza_c',n:'Chicken pizza',kcal:650,p:70,recipe:'pizza',noDessert:true,lines:['Yoghurt-dough base, passata, 60g light mozzarella','125g cooked chicken breast']},
-    {v:'pizza_p',n:'Pepperoni pizza',kcal:700,p:60,recipe:'pizza',noDessert:true,lines:['Yoghurt-dough base, passata, 60g light mozzarella','25g pepperoni + 75g cooked chicken']}]},
+    {v:'pizza_p',n:'Pepperoni pizza',kcal:700,p:60,recipe:'pizza',noDessert:true,lines:['Yoghurt-dough base, passata, 60g light mozzarella','25g pepperoni + 75g cooked chicken']},
+    {v:'chilli',n:'Chilli con carne',kcal:660,p:56,recipe:'chilli',noDessert:true,lines:['200g 5% beef mince, kidney beans, tomatoes, peppers','½ pack basmati rice']},
+    {v:'burger',n:'Burger + wedges',kcal:600,p:53,recipe:'burger',noDessert:true,lines:['Two patties from 200g 5% beef mince, seeded bun, light cheese','150g potato wedges']},
+    {v:'fajitas',n:'Chicken fajitas',kcal:670,p:68,recipe:'fajitas',noDessert:true,lines:['200g chicken breast, peppers, onion, 2 small wraps','Light cheddar, salsa, Greek yoghurt']}]},
   {k:'dessert',title:'Dessert',when:'Evening',opts:[
-    {v:'yog',n:'Greek yoghurt',kcal:100,p:17,lines:['170g 0% Greek yoghurt']}]},
+    {v:'yog',n:'Greek yoghurt',kcal:100,p:17,lines:['170g 0% Greek yoghurt']},
+    {v:'mousse',n:'Protein mousse',kcal:160,p:30,recipe:'mousse',lines:['170g 0% Greek yoghurt whipped with ½ scoop whey and cocoa']}]},
 ];
 const QUICK = [
   {n:'½ pack basmati rice',kcal:190,p:4},{n:'½ pack pilau rice',kcal:190,p:4},{n:'Banana',kcal:105,p:1},
@@ -1280,23 +1294,61 @@ const QUICK = [
   {n:'Peanut butter 16g',kcal:95,p:4},{n:'Butter 1 tsp',kcal:37,p:0},{n:'Nakd bar',kcal:131,p:2},
 ];
 const RECIPES = {
-  pancakes:{t:'Protein pancakes',sub:'Swap for the shake · makes 4 small pancakes · 15 min',macro:'About 665 kcal and 65g protein with the topping (575 kcal, 55g without)',
+  pancakes:{t:'Protein pancakes',g:'Lunch',sub:'Swap for the shake · makes 4 small pancakes · 15 min',macro:'About 665 kcal and 65g protein with the topping (575 kcal, 55g without)',
     ing:['50g rolled oats','1.5 scoops whey (vanilla works best)','1 egg','100g liquid egg whites','1 small ripe banana','½ tsp baking powder','Pinch of cinnamon (optional)','2–4 tbsp water or skimmed milk','Oil spray','<b>Topping:</b> 100g 0% Greek yoghurt + a handful of berries (about 80g)'],
     steps:['Blend the oats on their own for 10–15 seconds until they look like flour.','Add the whey, egg, egg whites, banana, baking powder and cinnamon. Blend for 20–30 seconds until smooth.','Check the thickness: it should pour like thick double cream. Add water a tablespoon at a time if it\'s too thick.','Leave the batter to rest for 3–5 minutes. The oats soak up liquid and the pancakes hold together better.','Heat a non-stick pan on <b>medium-low</b> with 1–2 sprays of oil. Whey burns easily, so go lower than you would for normal pancakes.','Pour about a quarter of the batter into the pan, roughly 10cm across. Cook for 2–3 minutes, until bubbles appear on top and the edges look set.','Flip and cook for 1–2 minutes more. Repeat with the rest, adding a light spray of oil every pancake or two.','Stack them and add the yoghurt and berries.'],
     tips:['No blender? Mash the banana, then whisk everything together. Use oat flour if you have it.','Overcooking makes whey pancakes dry. Take them off as soon as both sides are golden.','Syrup, chocolate spread or peanut butter on top: weigh and log it.','The batter keeps in the fridge for a day.']},
-  pizza:{t:'Protein pizza',sub:'Swap for dinner and the yoghurt · one 28–30cm pizza · 25 min',macro:'Chicken: about 650 kcal and 70g protein · Pepperoni: about 700 kcal and 60g protein',
+  pizza:{t:'Protein pizza',g:'Dinner',sub:'Swap for dinner and the yoghurt · one 28–30cm pizza · 25 min',macro:'Chicken: about 650 kcal and 70g protein · Pepperoni: about 700 kcal and 60g protein',
     ing:['<b>Dough:</b> 80g self-raising flour, plus a little for dusting','125g 0% Greek yoghurt (thick, like Fage or Total)','Pinch of salt','<b>Sauce:</b> 3 tbsp (45g) passata or pizza sauce, ½ tsp dried oregano','<b>Cheese:</b> 60g light mozzarella, torn','<b>Chicken version:</b> 125g cooked chicken breast, sliced or shredded','<b>Pepperoni version:</b> 25g pepperoni + 75g cooked chicken','<b>Free extras:</b> onion, peppers, mushrooms, spinach, rocket'],
     steps:['Heat the oven to 220°C (200°C fan). Put a baking tray or pizza stone in to heat up.','Mix the flour, salt and yoghurt in a bowl with a spoon until it comes together, then knead by hand for 1–2 minutes until smooth and only slightly sticky. Add flour a teaspoon at a time if it sticks to your hands.','Dust a sheet of baking paper with flour. Roll or press the dough into a thin round, about 28–30cm. Thinner means crispier.','Slide the paper and base onto the hot tray. Bake the base on its own for 5 minutes so it doesn\'t go soggy.','Take it out. Spread the passata, leaving a 1cm edge, and sprinkle over the oregano. Add the mozzarella, then the chicken or pepperoni, then any veg.','Bake for another 7–10 minutes, until the cheese is bubbling and the edges are golden.','Rest for a minute, then slice. Add rocket on top if you like.'],
     tips:['Cooked chicken: use a pre-cooked pack, leftovers, or pan-fry about 150g raw breast for 6–7 minutes a side (it cooks down to about 115–125g).','Weigh the flour, cheese and pepperoni. That\'s where extra calories creep in.','Skip the Greek yoghurt dessert on pizza night: the dough already uses it, and the app leaves it out of your total.','Garlic dip or extra cheese: log them as extras.']},
-  shake:{t:'The shake',sub:'Lunch · 3 min',macro:'About 660 kcal and 56g protein',
+  shake:{t:'The shake',g:'Lunch',sub:'Lunch · 3 min',macro:'About 660 kcal and 56g protein',
     ing:['1.5 scoops whey','50g oats, weighed dry','250ml skimmed milk','1 banana (frozen makes it thicker)','16g peanut butter: 1 level tablespoon, weighed','Ice or water to thin (optional)'],
     steps:['Put the oats and milk in the blender first and blend for 20 seconds, so there are no gritty bits.','Add the whey, banana and peanut butter. Blend for 30 seconds.','Add ice or a splash of water if it\'s too thick.'],
     tips:['Weigh the peanut butter on the scale. A heaped spoon is 30g or more, which adds about 80 kcal.','Oat milk instead of skimmed: about the same calories, but around 8g less protein.']},
-  steak:{t:'Steak',sub:'Dinner · 15 min including resting',macro:'About 550 kcal and 55g protein',
+  steak:{t:'Steak',g:'Dinner',sub:'Dinner · 15 min including resting',macro:'About 550 kcal and 55g protein',
     ing:['230g sirloin, weighed raw','5g butter (1 level teaspoon)','Salt and pepper','2 fruit to finish'],
     steps:['Take the steak out of the fridge 20–30 minutes before cooking. Pat it dry and salt both sides.','Heat a heavy or cast-iron pan on high for about 2 minutes, until very hot. No oil needed.','Lay the steak in the pan. For a steak about 2.5cm thick: 2–3 minutes a side for medium-rare, 3–4 for medium. Hold the fat edge against the pan for a minute to render it.','In the last minute, add the butter, tilt the pan and spoon the foaming butter over the steak.','Rest it on a board for 5 minutes, then slice.'],
     tips:['Count all the butter you put in the pan, even what\'s left behind.','Rice on a leg day: add it as an extra so it counts.']},
 };
+Object.assign(RECIPES,{
+  steakeggs:{t:'Steak and eggs',g:'Breakfast',sub:'Breakfast · 15 min',macro:'About 650 kcal and 58g protein',
+    ing:['150g sirloin, weighed raw','3 eggs','1 level tsp butter (5g)','Salt and pepper','2 fruit'],
+    steps:['Take the steak out of the fridge 15 minutes before. Pat it dry and salt both sides.','Heat a heavy pan on high until very hot. Cook the steak 2–3 minutes a side for medium-rare, 3–4 for medium. Rest it on a board.','Turn the heat down to medium, add the butter to the same pan and fry the eggs in the steak juices, about 3 minutes for runny yolks.','Slice the steak and serve with the eggs and fruit.'],
+    tips:['A thin-cut steak or minute steak cooks in about a minute a side, which is handy on gym mornings.','Leftover steak from last night works cold or warmed through.']},
+  burrito:{t:'Breakfast burrito',g:'Breakfast',sub:'Breakfast · 10 min · good to take with you',macro:'About 640 kcal and 44g protein',
+    ing:['1 large tortilla wrap (about 64g)','3 eggs','100g liquid egg whites','30g reduced-fat cheddar, grated','2 tbsp salsa','Handful of spinach (optional)','Oil spray','1 fruit on the side'],
+    steps:['Whisk the eggs and egg whites with a pinch of salt and pepper.','Spray a non-stick pan and heat on medium-low. Wilt the spinach for 30 seconds if using.','Pour in the eggs and stir slowly with a spatula until just set and still soft, about 2–3 minutes. Take them off the heat a little early, as they keep cooking.','Warm the wrap for 20 seconds in a dry pan or the microwave.','Spoon the eggs down the middle, add the cheese and salsa, fold in the sides and roll it up tightly.','Optional: toast it seam-side down in the hot pan for a minute so it holds together.'],
+    tips:['Wrap it in foil to eat on the go.','Make 3–4 at once, wrap them in foil and freeze. Reheat from frozen: 2 minutes in the microwave without the foil.']},
+  shakshuka:{t:'Shakshuka',g:'Breakfast',sub:'Breakfast · 20 min',macro:'About 640 kcal and 48g protein',
+    ing:['4 eggs','200g chopped tomatoes (half a tin)','½ onion, sliced','½ red pepper, sliced','1 garlic clove, crushed','1 tsp olive oil','½ tsp each cumin and smoked paprika, pinch of chilli flakes','30g light feta, crumbled','100g 0% Greek yoghurt','1 slice sourdough (about 50g)'],
+    steps:['Heat the oil in a small frying pan on medium. Cook the onion and pepper for 5 minutes until soft.','Add the garlic and spices and stir for 30 seconds.','Pour in the tomatoes, season and simmer for 5 minutes until it thickens.','Make 4 small wells in the sauce with a spoon and crack an egg into each.','Cover the pan with a lid or a plate and cook on low for 5–7 minutes, until the whites are set and the yolks are still soft.','Crumble the feta over, add a spoonful of yoghurt, and serve with the sourdough for dipping.'],
+    tips:['Make the sauce the night before and reheat it in the morning: then it takes 8 minutes.','Fresh coriander or parsley on top if you have it.']},
+  oats:{t:'Overnight protein oats',g:'Lunch',sub:'Lunch · 5 min the night before',macro:'About 640 kcal and 60g protein',
+    ing:['50g rolled oats','1.5 scoops whey','150g 0% Greek yoghurt','150ml skimmed milk','80g berries (frozen are fine)','1 banana','1 tsp honey (optional)'],
+    steps:['In a jar or tub, mix the whey with the milk first until smooth, so there are no lumps.','Stir in the oats and the yoghurt.','Put the lid on and leave in the fridge overnight, or at least 4 hours.','Before eating, stir and add a splash more milk if it\'s too thick. Top with the berries and sliced banana, and the honey if using.'],
+    tips:['Make 2–3 at once. They keep for 3 days in the fridge.','Chocolate whey with banana tastes like dessert.']},
+  bowl:{t:'Chicken rice bowl',g:'Lunch',sub:'Lunch · 10 min · good for meal prep',macro:'About 610 kcal and 60g protein',
+    ing:['150g cooked chicken breast (about 200g raw)','½ pack microwave basmati rice (125g)','80g frozen edamame beans','1 tbsp light soy sauce','1 tbsp sweet chilli sauce','¼ cucumber, sliced','1 spring onion, sliced','5g sesame seeds'],
+    steps:['If cooking the chicken: season 200g raw breast and pan-fry with oil spray on medium for 6–7 minutes a side, until no pink remains. Rest, then slice.','Microwave the rice as the pack says. Microwave or boil the edamame for 3 minutes.','Mix the soy and sweet chilli in a small bowl.','Put the rice in a bowl and arrange the chicken, edamame and cucumber on top.','Drizzle over the sauce and finish with the spring onion and sesame seeds.'],
+    tips:['Cook 3–4 chicken breasts at once on Sunday. They keep 3 days in the fridge.','Swap the sauce for sriracha and light mayo if you like it hot.']},
+  chilli:{t:'Chilli con carne',g:'Dinner',sub:'Dinner · makes 4 portions · 40 min',macro:'Per portion with rice: about 660 kcal and 56g protein',
+    ing:['<b>For 4 portions:</b> 800g 5% fat beef mince','1 tbsp olive oil','1 onion and 2 peppers, chopped','3 garlic cloves, crushed','2 tsp each chilli powder, cumin and smoked paprika, 1 tsp oregano','2 tins chopped tomatoes (800g)','1 tin kidney beans (400g), drained','1 beef stock cube','1 tbsp tomato purée','<b>Per portion:</b> ½ pack microwave basmati rice (125g)'],
+    steps:['Heat the oil in a large pan on medium-high. Cook the onion and peppers for 5 minutes.','Add the mince and break it up with a spoon. Cook for 6–8 minutes until browned all over.','Stir in the garlic, spices and tomato purée for 1 minute.','Add the tomatoes, crumble in the stock cube and stir in the beans.','Bring to the boil, then turn down and simmer, lid half on, for 20–25 minutes, stirring now and then, until thick.','Taste and add salt or more chilli. Split into 4 equal portions (weigh the pan, or use 4 tubs).','Serve one portion with ½ pack of rice.'],
+    tips:['Keeps 3 days in the fridge or 3 months in the freezer.','A spoonful of Greek yoghurt on top works instead of sour cream (log it as an extra).']},
+  burger:{t:'Burger and wedges',g:'Dinner',sub:'Dinner · 35 min',macro:'About 600 kcal and 53g protein',
+    ing:['200g 5% fat beef mince','1 seeded burger bun (about 60g)','1 light cheese slice','Lettuce, tomato, red onion, gherkins','1 tbsp light mayo or burger sauce','150g potato, cut into wedges','Oil spray, salt, paprika'],
+    steps:['Heat the oven to 220°C (200°C fan). Toss the wedges with oil spray, salt and paprika and roast on a tray for 25–30 minutes, turning halfway.','Split the mince in two, season and press into thin patties, slightly wider than the bun. Press a dimple into the middle so they stay flat.','When the wedges have 10 minutes left, heat a pan on high. Cook the patties 3–4 minutes a side. Add the cheese slice in the last minute and cover the pan to melt it.','Toast the bun cut-side down in the pan for 30 seconds.','Build it: bun, mayo, lettuce, patties, tomato, onion, gherkins, lid.'],
+    tips:['Air fryer wedges: 200°C for 18–20 minutes, shaking halfway.','A brioche bun adds about 60 kcal: log the difference as an extra.']},
+  fajitas:{t:'Chicken fajitas',g:'Dinner',sub:'Dinner · 25 min',macro:'About 670 kcal and 68g protein',
+    ing:['200g raw chicken breast, sliced into strips','1 pepper and ½ onion, sliced','1 tsp olive oil','Fajita seasoning: 1 tsp each smoked paprika and cumin, ½ tsp each garlic powder and chilli, salt (or ½ packet)','2 small tortilla wraps','30g reduced-fat cheddar, grated','2 tbsp salsa','50g 0% Greek yoghurt (instead of sour cream)','Squeeze of lime'],
+    steps:['Toss the chicken in the seasoning.','Heat the oil in a large pan on high. Cook the chicken for 5–6 minutes, stirring, until browned and cooked through. Move it to a plate.','In the same pan, cook the pepper and onion for 4–5 minutes until soft and slightly charred.','Put the chicken back in, squeeze over the lime and toss.','Warm the wraps. Fill with the chicken and veg, then the cheese, salsa and yoghurt.'],
+    tips:['Swap the chicken for 200g sirloin strips: about the same calories.','The filling keeps 2 days in the fridge.']},
+  mousse:{t:'Protein mousse',g:'Dessert',sub:'Dessert · 2 min',macro:'About 160 kcal and 30g protein',
+    ing:['170g 0% Greek yoghurt','½ scoop whey (chocolate or vanilla)','1 tsp cocoa powder','Sweetener to taste (optional)','A few berries on top (optional)'],
+    steps:['Put the yoghurt in a bowl.','Add the whey and cocoa and whisk with a fork for 30 seconds until smooth and thick.','Taste, add sweetener if you want it sweeter, and top with berries.'],
+    tips:['Chill it for 20 minutes and it sets thicker.','60 kcal more than plain yoghurt, but 13g more protein.']},
+});
 const vitDSeason = () => { const m=new Date().getMonth()+1; return m>=10 || m<=3; };
 function foodDay(d){ D.food=D.food||{}; const f = D.food[d] || (D.food[d]={}); f.meals=f.meals||{}; f.extras=f.extras||[]; return f; }
 const optOf = (slot,v) => (SLOTS.find(s=>s.k===slot)||{opts:[]}).opts.find(o=>o.v===v);
@@ -1326,11 +1378,12 @@ function diet(){
       <div><div class="dlbl">Protein left</div><div class="dbig num">${pLeft>0?pLeft+'g':'✓'}</div><div class="dbar p"><i style="width:${pct(tot.p/T.p)}%"></i></div><div class="dsm">${tot.p}g of ${T.p}g eaten</div></div>
     </div>${tot.n?fits:'<div class="hint" style="margin:10px 0 0">Tap what you eat below. The numbers update as you go.</div>'}</div>`;
   const slotCard=s=>{
-    const v=f.meals[s.k], cur=optOf(s.k,v)||s.opts[0], skip=s.k==='dessert' && din && din.noDessert;
+    const v=f.meals[s.k], pref=(D.settings.mealPref||{})[s.k], cur=optOf(s.k,v)||optOf(s.k,pref)||s.opts[0], skip=s.k==='dessert' && din && din.noDessert;
     if(skip) return `<div class="ex"><div class="ex-h"><div><div class="ex-name">${esc(s.title)}</div><div class="ex-target">Included in tonight's pizza</div></div><div class="ex-count">–</div></div><div class="food-lines" style="margin-bottom:6px">The dough already uses the Greek yoghurt, so it's left out of today's total.</div></div>`;
     return `<div class="ex ${v?'complete':''}">
       <div class="ex-h"><div><div class="ex-name">${esc(s.title)}</div><div class="ex-target">${esc(s.when)}</div></div><div class="ex-count num">${v?'✓ ':''}${cur.kcal} kcal · ${cur.p}g</div></div>
-      <div class="chips">${s.opts.map(o=>`<button class="${v===o.v?'on':''}" data-act="meal" data-k="${s.k}" data-v="${o.v}">${v===o.v?'✓ ':''}${esc(o.n)}</button>`).join('')}</div>
+      ${s.drop?`<div class="dpick"><select class="in" data-change="mealpick" data-k="${s.k}" aria-label="${esc(s.title)}">${s.opts.map(o=>`<option value="${o.v}" ${o.v===cur.v?'selected':''}>${esc(o.n)} · ${o.kcal} kcal</option>`).join('')}</select><button class="tick dtick ${v?'on':''}" data-act="meal" data-k="${s.k}" data-v="${cur.v}">${TICK}<span>${v?'Eaten':'Eat'}</span></button></div>`
+      :`<div class="chips">${s.opts.map(o=>`<button class="${v===o.v?'on':''}" data-act="meal" data-k="${s.k}" data-v="${o.v}">${v===o.v?'✓ ':''}${esc(o.n)}</button>`).join('')}</div>`}
       <div class="food-lines">${cur.lines.map(esc).join('<br>')}${cur.note?`<br><span style="color:var(--faint)">${esc(cur.note)}${s.k==='bfast'?' · '+salmonWeek()+' this week':''}</span>`:''}</div>
       ${cur.recipe?`<button class="link" style="margin:6px 0 4px" data-act="dopen" data-r="${cur.recipe}" data-jump="1">Full recipe ›</button>`:''}
     </div>`;
@@ -1351,7 +1404,7 @@ function diet(){
   const recipe=(id)=>{ const r=RECIPES[id], open=DOPEN===id;
     return `<div class="recipe" id="rcp-${id}"><button class="wu-head" data-act="dopen" data-r="${id}"><span><span class="ex-name" style="font-size:16px">${esc(r.t)}</span><span class="ex-target" style="display:block">${esc(r.sub)}</span></span><span class="wu-chev ${open?'open':''}">›</span></button>
       ${open?`<div class="rmacro">${esc(r.macro)}</div><h4>Ingredients</h4><ul>${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Method</h4><ol>${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h4>Tips</h4><ul class="tips">${r.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`; };
-  const recipes=`<div class="card"><h3>Recipes</h3><div class="sub">Every amount is weighed. Pancakes swap for the shake; pizza swaps for dinner and the yoghurt.</div>${['pancakes','pizza','shake','steak'].map(recipe).join('')}</div>`;
+  const recipes=`<div class="card"><h3>Recipes</h3><div class="sub">Every recipe fits your daily numbers. Pick one in the meal dropdowns above and it counts automatically.</div>${['Breakfast','Lunch','Dinner','Dessert'].map(g=>`<div class="rgrp">${g}</div>`+Object.keys(RECIPES).filter(id=>RECIPES[id].g===g).map(recipe).join('')).join('')}</div>`;
   const tickRow=(k,label,sub)=>`<div class="cardio ${f[k]?'on':''}"><div class="rx">${esc(label)}${sub?`<div class="md">${esc(sub)}</div>`:''}</div><button class="tick" data-act="food" data-k="${k}" data-v="1">${TICK}<span>${f[k]?'Done':'Tick'}</span></button></div>`;
   const supps=`<div class="card"><h3>Supplements</h3>${tickRow('creatine','Creatine monohydrate','5g, any time of day')}${vitDSeason()?tickRow('vitd','Vitamin D3','10 micrograms, October to March'):''}</div>`;
   const rules=`<div class="card"><h3>Rules</h3><div class="food-lines" style="margin-top:8px">
@@ -1367,6 +1420,7 @@ function diet(){
 function dietAct(a,el){
   const f=foodDay(today());
   if(a==='meal'){ const k=el.dataset.k, v=el.dataset.v; if(f.meals[k]===v) delete f.meals[k]; else f.meals[k]=v; save(); diet(); return true; }
+  if(a==='mealpick'){ const k=el.dataset.k, v=el.value; D.settings.mealPref=D.settings.mealPref||{}; D.settings.mealPref[k]=v; if(f.meals[k]) f.meals[k]=v; save(); diet(); return true; }
   if(a==='xadd'){ const q=QUICK[+el.dataset.i]; f.extras.push({n:q.n,kcal:q.kcal,p:q.p}); save(); diet(); toast('Added '+q.n); return true; }
   if(a==='xdel'){ f.extras.splice(+el.dataset.i,1); save(); diet(); return true; }
   if(a==='xcustom'){ const n=($('x-n').value||'').trim()||'Extra', k=Math.round(+$('x-k').value||0), p=Math.round(+$('x-p').value||0); if(!k){ toast('Enter the calories'); return true; } f.extras.push({n,kcal:k,p}); save(); diet(); toast('Added '+n); return true; }
@@ -1627,7 +1681,7 @@ document.addEventListener('click', e=>{
   }
   else if(a==='clear'){ if(confirm('Delete all your data on this device? This can’t be undone.'+(SYNC.key?' This device will also stop syncing, so the cloud copy is kept.':''))){ if(SYNC.key){ SYNC.key=null; lsSet('gt_sync_key',null); lsSet('gt_pulled',null); SYNC.pulled=false; } D=fresh(); save(); toast('All data deleted'); tab('home'); } }
 });
-document.addEventListener('change', e=>{ if(e.target.dataset.in==='lift'){ LIFT=e.target.value; pLifts(); } });
+document.addEventListener('change', e=>{ if(e.target.dataset.in==='lift'){ LIFT=e.target.value; pLifts(); } else if(e.target.dataset.change==='mealpick'){ dietAct('mealpick', e.target); } });
 document.addEventListener('input', e=>{
   const el=e.target; const k=el.dataset.in; if(!k) return;
   if(k==='note'){ D.draft.note=el.value; save(); return; }
