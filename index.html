@@ -144,6 +144,36 @@ textarea.in{resize:none;min-height:64px}
 .opt button{padding:11px 6px;border-radius:var(--r-sm);background:var(--surface2);border:1px solid var(--line);font-size:14px;font-weight:600}
 .opt button.on{background:var(--good);border-color:var(--good);color:#fff}
 .food-lines{font-size:14px;color:var(--muted);line-height:1.6;margin-top:10px}
+.dcol{min-width:0}
+.dsum-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dlbl{font-size:13px;color:var(--muted);font-weight:550}
+.dbig{font-size:34px;font-weight:750;letter-spacing:-1px;line-height:1.1;margin-top:2px}
+.dbig.over{color:var(--warn)}
+.dbar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px}
+.dbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.dbar.p i{background:var(--good)} .dbar.over i{background:var(--warn)}
+.dsm{font-size:12px;color:var(--muted);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{padding:9px 13px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);font-size:14px;font-weight:600}
+.chips button.on{background:var(--good);border-color:var(--good);color:#fff}
+.chips button small{font-weight:500;color:var(--faint);margin-left:5px;font-size:12px}
+.xrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.xrow button{color:var(--faint);font-size:20px;line-height:1;padding:0 4px}
+.wk7{display:flex;gap:6px;height:96px;margin-top:14px;position:relative;padding-bottom:18px}
+.wk7 .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.wk7 .b i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--accent-soft)}
+.wk7 .b i.hit{background:var(--good)} .wk7 .b i.over{background:var(--warn)}
+.wk7 .b span{position:absolute;bottom:-18px;font-size:11px;color:var(--muted)}
+.wk7 .tgt{position:absolute;left:0;right:0;border-top:1.5px dashed var(--faint);margin-bottom:18px;z-index:1;pointer-events:none}
+.key{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:3px;vertical-align:-1px}
+.key.hit{background:var(--good)} .key.over{background:var(--warn)}
+.recipe{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.recipe h4{font-size:14px;font-weight:650;margin:14px 0 6px}
+.recipe ul,.recipe ol{padding-left:20px;font-size:14px;line-height:1.55}
+.recipe li{margin-bottom:5px}
+.recipe ul.tips{color:var(--muted)}
+.rmacro{font-size:13px;font-weight:600;color:var(--good);margin-top:6px}
+
 .pl{text-align:center;padding:22px 18px}
 .pl-name{font-size:26px!important;letter-spacing:-.5px;margin-top:6px}
 .pl-label{margin-top:18px;font-size:16px;font-weight:650;color:var(--accent)}
@@ -284,7 +314,7 @@ select.in{background-image:none}
   /* Stretch and Diet: cards two across */
   #mobility,#diet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
   #mobility>*,#diet>*{grid-column:1/-1}
-  #mobility>.card:not(.today),#diet>.card,#diet>.ex{grid-column:auto}
+  #mobility>.card:not(.today),#diet>.card,#diet>.ex,#diet>.dcol{grid-column:auto}
   #v-settings.on{display:grid;grid-template-columns:1fr;gap:0}
 }
 @media (min-width:1400px){
@@ -364,7 +394,7 @@ select.in{background-image:none}
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 14 Nov 2026 (Sunday gym session). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 4 Dec 2026 (new Diet tab). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -793,7 +823,7 @@ function tab(t){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.querySelector('main').scrollTop=0;
   if(t==='home'){ header(DAYNAMES[new Date().getDay()], new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'})); home(); }
-  if(t==='diet'){ header('Diet','Phase '+phaseN()+': about '+PH().kcal.toLocaleString()+' kcal and 165g protein a day'); diet(); }
+  if(t==='diet'){ header('Diet','About '+DIET_T().kcal.toLocaleString()+' kcal and '+DIET_T().p+'g protein a day'); diet(); }
   if(t==='progress'){ header('Progress'); progress(PSEG); }
   if(t==='mobility'){ header('Stretch','Guided routines with a timer'); mobility(); }
   if(t==='settings'){ header('Settings'); syncCard(); rehabCard(); $('s-phases').innerHTML=phasePicker(); $('s-tw').value=D.settings.targetWeight; $('s-tf').value=D.settings.targetFat; $('s-start').value=D.startDate||(D.history.find(h=>!h.old)||{}).date||today(); }
@@ -1224,81 +1254,125 @@ function rehabCard(){
 }
 
 /* ============ DIET ============ */
-// estimated values; the weekly scale average is the real check
-const MEALS = [
-  {k:'pre',time:'7:40am',title:'Pre-workout',days:[2,3,4],sub:'Rule on Tue, Wed, Thu',lines:['1 banana or 3 Medjool dates','Big glass of water, black coffee optional'],kcal:100,p:1},
-  {k:'bfast',time:'Within an hour after training',title:'Breakfast',opts:[
-    {v:'salmon',label:'Salmon day',lines:['4 eggs + 3 egg whites, oil spray','115g salmon','1 tangerine + 1 peach'],kcal:615,p:56},
-    {v:'yog',label:'Yoghurt day',lines:['5 eggs + 3 egg whites, oil spray','170g 0% Greek yoghurt','1 tangerine + 1 peach'],kcal:525,p:56}]},
-  {k:'lunch',time:'2pm',title:'Lunch',lines:['90g oats cooked in 1 cup oat milk (or semi-skimmed)','1.5 scoops whey','25g peanut butter','1.5 bananas'],kcal:870,p:52},
-  {k:'dinner',time:'6:30pm',title:'Dinner',lines:['225g sirloin, dry-seared or grilled','100g avocado','Big bowl of broccoli or asparagus, roasted with 1 tsp olive oil','1 small pear + 1 orange'],kcal:890,p:55},
-  {k:'snack',time:'Anytime',title:'Snack (optional)',lines:['1 Nakd bar'],kcal:131,p:2,optional:true},
+// A food log: tap what you ate, see what's left. Values are estimates; the weekly scale average is the real check.
+const DIET_T = () => ({kcal:+(D.settings.kcalTarget||2250), p:+(D.settings.pTarget||165), pMin:140});
+const SLOTS = [
+  {k:'pre',title:'Pre-workout',when:'Before training, optional',opts:[
+    {v:'banana',n:'Banana',kcal:105,p:1,lines:['1 banana','Water, black coffee optional']},
+    {v:'dates',n:'2 dates',kcal:133,p:1,lines:['2 Medjool dates','Water, black coffee optional']}]},
+  {k:'bfast',title:'Breakfast',when:'After training',opts:[
+    {v:'patty',n:'Eggs + patty',kcal:670,p:47,lines:['4 eggs, 1 level tsp butter or oil spray','1 beef burger patty (about 115g)','4 gherkins','2 fruit']},
+    {v:'salmon',n:'Eggs + salmon',kcal:650,p:50,lines:['4 eggs, 1 level tsp butter or oil spray','115g salmon fillet','4 gherkins','2 fruit'],note:'Up to 4 times a week'}]},
+  {k:'lunch',title:'Lunch',when:'Midday',opts:[
+    {v:'shake',n:'Shake',kcal:660,p:56,recipe:'shake',lines:['1.5 scoops whey, 50g oats, 250ml skimmed milk','1 banana, 16g peanut butter, blended']},
+    {v:'pancakes',n:'Protein pancakes',kcal:665,p:65,recipe:'pancakes',lines:['50g oats, 1.5 scoops whey, 1 egg, 100g egg whites, 1 banana','Topped with 100g Greek yoghurt and berries']}]},
+  {k:'dinner',title:'Dinner',when:'Evening',opts:[
+    {v:'steak',n:'Steak',kcal:550,p:55,recipe:'steak',lines:['230g sirloin, weighed raw','1 level tsp butter (5g)','2 fruit']},
+    {v:'pizza_c',n:'Chicken pizza',kcal:650,p:70,recipe:'pizza',noDessert:true,lines:['Yoghurt-dough base, passata, 60g light mozzarella','125g cooked chicken breast']},
+    {v:'pizza_p',n:'Pepperoni pizza',kcal:700,p:60,recipe:'pizza',noDessert:true,lines:['Yoghurt-dough base, passata, 60g light mozzarella','25g pepperoni + 75g cooked chicken']}]},
+  {k:'dessert',title:'Dessert',when:'Evening',opts:[
+    {v:'yog',n:'Greek yoghurt',kcal:100,p:17,lines:['170g 0% Greek yoghurt']}]},
 ];
-const FOOTBALL_FOOD = [
-  {k:'fb_pre',title:'Before football',lines:['Oats, fruit and yoghurt, 2–3 hours before kick-off']},
-  {k:'fb_post',title:'After football',lines:['Proper protein meal within 2 hours']},
+const QUICK = [
+  {n:'½ pack basmati rice',kcal:190,p:4},{n:'½ pack pilau rice',kcal:190,p:4},{n:'Banana',kcal:105,p:1},
+  {n:'Medjool date',kcal:66,p:0},{n:'Fruit',kcal:70,p:1},{n:'Egg',kcal:72,p:6},{n:'3 egg whites',kcal:50,p:11},
+  {n:'½ scoop whey',kcal:50,p:12},{n:'Greek yoghurt 170g',kcal:100,p:17},{n:'½ avocado',kcal:160,p:2},
+  {n:'Peanut butter 16g',kcal:95,p:4},{n:'Butter 1 tsp',kcal:37,p:0},{n:'Nakd bar',kcal:131,p:2},
 ];
+const RECIPES = {
+  pancakes:{t:'Protein pancakes',sub:'Swap for the shake · makes 4 small pancakes · 15 min',macro:'About 665 kcal and 65g protein with the topping (575 kcal, 55g without)',
+    ing:['50g rolled oats','1.5 scoops whey (vanilla works best)','1 egg','100g liquid egg whites','1 small ripe banana','½ tsp baking powder','Pinch of cinnamon (optional)','2–4 tbsp water or skimmed milk','Oil spray','<b>Topping:</b> 100g 0% Greek yoghurt + a handful of berries (about 80g)'],
+    steps:['Blend the oats on their own for 10–15 seconds until they look like flour.','Add the whey, egg, egg whites, banana, baking powder and cinnamon. Blend for 20–30 seconds until smooth.','Check the thickness: it should pour like thick double cream. Add water a tablespoon at a time if it\'s too thick.','Leave the batter to rest for 3–5 minutes. The oats soak up liquid and the pancakes hold together better.','Heat a non-stick pan on <b>medium-low</b> with 1–2 sprays of oil. Whey burns easily, so go lower than you would for normal pancakes.','Pour about a quarter of the batter into the pan, roughly 10cm across. Cook for 2–3 minutes, until bubbles appear on top and the edges look set.','Flip and cook for 1–2 minutes more. Repeat with the rest, adding a light spray of oil every pancake or two.','Stack them and add the yoghurt and berries.'],
+    tips:['No blender? Mash the banana, then whisk everything together. Use oat flour if you have it.','Overcooking makes whey pancakes dry. Take them off as soon as both sides are golden.','Syrup, chocolate spread or peanut butter on top: weigh and log it.','The batter keeps in the fridge for a day.']},
+  pizza:{t:'Protein pizza',sub:'Swap for dinner and the yoghurt · one 28–30cm pizza · 25 min',macro:'Chicken: about 650 kcal and 70g protein · Pepperoni: about 700 kcal and 60g protein',
+    ing:['<b>Dough:</b> 80g self-raising flour, plus a little for dusting','125g 0% Greek yoghurt (thick, like Fage or Total)','Pinch of salt','<b>Sauce:</b> 3 tbsp (45g) passata or pizza sauce, ½ tsp dried oregano','<b>Cheese:</b> 60g light mozzarella, torn','<b>Chicken version:</b> 125g cooked chicken breast, sliced or shredded','<b>Pepperoni version:</b> 25g pepperoni + 75g cooked chicken','<b>Free extras:</b> onion, peppers, mushrooms, spinach, rocket'],
+    steps:['Heat the oven to 220°C (200°C fan). Put a baking tray or pizza stone in to heat up.','Mix the flour, salt and yoghurt in a bowl with a spoon until it comes together, then knead by hand for 1–2 minutes until smooth and only slightly sticky. Add flour a teaspoon at a time if it sticks to your hands.','Dust a sheet of baking paper with flour. Roll or press the dough into a thin round, about 28–30cm. Thinner means crispier.','Slide the paper and base onto the hot tray. Bake the base on its own for 5 minutes so it doesn\'t go soggy.','Take it out. Spread the passata, leaving a 1cm edge, and sprinkle over the oregano. Add the mozzarella, then the chicken or pepperoni, then any veg.','Bake for another 7–10 minutes, until the cheese is bubbling and the edges are golden.','Rest for a minute, then slice. Add rocket on top if you like.'],
+    tips:['Cooked chicken: use a pre-cooked pack, leftovers, or pan-fry about 150g raw breast for 6–7 minutes a side (it cooks down to about 115–125g).','Weigh the flour, cheese and pepperoni. That\'s where extra calories creep in.','Skip the Greek yoghurt dessert on pizza night: the dough already uses it, and the app leaves it out of your total.','Garlic dip or extra cheese: log them as extras.']},
+  shake:{t:'The shake',sub:'Lunch · 3 min',macro:'About 660 kcal and 56g protein',
+    ing:['1.5 scoops whey','50g oats, weighed dry','250ml skimmed milk','1 banana (frozen makes it thicker)','16g peanut butter: 1 level tablespoon, weighed','Ice or water to thin (optional)'],
+    steps:['Put the oats and milk in the blender first and blend for 20 seconds, so there are no gritty bits.','Add the whey, banana and peanut butter. Blend for 30 seconds.','Add ice or a splash of water if it\'s too thick.'],
+    tips:['Weigh the peanut butter on the scale. A heaped spoon is 30g or more, which adds about 80 kcal.','Oat milk instead of skimmed: about the same calories, but around 8g less protein.']},
+  steak:{t:'Steak',sub:'Dinner · 15 min including resting',macro:'About 550 kcal and 55g protein',
+    ing:['230g sirloin, weighed raw','5g butter (1 level teaspoon)','Salt and pepper','2 fruit to finish'],
+    steps:['Take the steak out of the fridge 20–30 minutes before cooking. Pat it dry and salt both sides.','Heat a heavy or cast-iron pan on high for about 2 minutes, until very hot. No oil needed.','Lay the steak in the pan. For a steak about 2.5cm thick: 2–3 minutes a side for medium-rare, 3–4 for medium. Hold the fat edge against the pan for a minute to render it.','In the last minute, add the butter, tilt the pan and spoon the foaming butter over the steak.','Rest it on a board for 5 minutes, then slice.'],
+    tips:['Count all the butter you put in the pan, even what\'s left behind.','Rice on a leg day: add it as an extra so it counts.']},
+};
 const vitDSeason = () => { const m=new Date().getMonth()+1; return m>=10 || m<=3; };
-function foodDay(d){ D.food=D.food||{}; return D.food[d] || (D.food[d]={}); }
-function weekCount(key,val){
-  const mon=mondayOf(new Date()); let n=0;
-  for(let i=0;i<7;i++){ const d=new Date(mon); d.setDate(mon.getDate()+i); const f=(D.food||{})[ds(d)]; if(f && f[key]===val) n++; }
-  return n;
+function foodDay(d){ D.food=D.food||{}; const f = D.food[d] || (D.food[d]={}); f.meals=f.meals||{}; f.extras=f.extras||[]; return f; }
+const optOf = (slot,v) => (SLOTS.find(s=>s.k===slot)||{opts:[]}).opts.find(o=>o.v===v);
+function dayTotals(f){
+  let kcal=0,p=0; if(!f) return {kcal,p,n:0};
+  const m=f.meals||{}, din=optOf('dinner',m.dinner), n=Object.keys(m).filter(k=>m[k]).length+(f.extras||[]).length;
+  SLOTS.forEach(s=>{ if(s.k==='dessert' && din && din.noDessert) return; const o=optOf(s.k,m[s.k]); if(o){kcal+=o.kcal;p+=o.p;} });
+  (f.extras||[]).forEach(x=>{kcal+=+x.kcal||0;p+=+x.p||0;});
+  return {kcal,p,n};
 }
-function mealsToday(){
-  const dow=new Date().getDay();
-  return MEALS.filter(m=>!m.days || m.days.includes(dow));
-}
-function foodTotals(f){
-  let kcal=0,p=0;
-  mealsToday().forEach(m=>{ const v=f[m.k]; if(!v) return; const o=m.opts?m.opts.find(x=>x.v===v):m; if(o){kcal+=o.kcal;p+=o.p;} });
-  return {kcal,p};
-}
+function salmonWeek(){ const mon=mondayOf(new Date()); let n=0; for(let i=0;i<7;i++){ const d=new Date(mon); d.setDate(mon.getDate()+i); const f=(D.food||{})[ds(d)]; if(f&&f.meals&&f.meals.bfast==='salmon') n++; } return n; }
+let DOPEN=null;
 function diet(){
-  const t=today(), f=foodDay(t), dow=new Date().getDay(), tot=foodTotals(f);
-  const salmon=weekCount('bfast','salmon');
-  const card=(m)=>{
-    const v=f[m.k];
-    if(m.opts){
-      const cur=m.opts.find(o=>o.v===v)||m.opts[0];
-      return `<div class="ex ${v?'complete':''}">
-        <div class="ex-h"><div><div class="ex-name">${esc(m.title)}</div><div class="ex-target">${esc(m.time)}</div></div><div class="ex-count num">~${cur.kcal} kcal · ${cur.p}g</div></div>
-        <div class="opt">${m.opts.map(o=>`<button class="${v===o.v?'on':''}" data-act="food" data-k="${m.k}" data-v="${o.v}">${v===o.v?'✓ ':''}${esc(o.label)}</button>`).join('')}</div>
-        <div class="food-lines">${(m.opts.find(o=>o.v===v)||m.opts[0]).lines.map(esc).join('<br>')}</div>
-      </div>`;
-    }
+  const t=today(), f=foodDay(t), T=DIET_T(), tot=dayTotals(f);
+  const left=T.kcal-tot.kcal, pLeft=T.p-tot.p, din=optOf('dinner',f.meals.dinner);
+  const pct=x=>Math.max(0,Math.min(100,Math.round(x*100)));
+  // what still fits
+  let fits='';
+  if(tot.n){
+    if(left<0) fits=`<div class="banner warn" style="margin:12px 0 0">${(-left).toLocaleString()} kcal over today. Don't cut tomorrow to make up for it: just go back to the plan.</div>`;
+    else { const opts=[QUICK[0],QUICK[8],QUICK[7],QUICK[2]].filter(q=>q.kcal<=left).map(q=>q.n.toLowerCase()); if(opts.length && left>=50) fits=`<div class="hint" style="margin:10px 0 0">Room for: ${esc(opts.slice(0,3).join(', '))}.</div>`; }
+    if(pLeft>15 && left<450 && left>=0) fits+=`<div class="hint" style="margin:6px 0 0;color:var(--warn)">Protein is ${pLeft}g short. Greek yoghurt (+17g) or ½ scoop whey (+12g) closes most of it.</div>`;
+  }
+  const sum=`<div class="card dsum">
+    <div class="dsum-row">
+      <div><div class="dlbl">Calories left</div><div class="dbig num ${left<0?'over':''}">${left<0?'+'+(-left).toLocaleString():left.toLocaleString()}</div><div class="dbar ${left<0?'over':''}"><i style="width:${pct(tot.kcal/T.kcal)}%"></i></div><div class="dsm">${tot.kcal.toLocaleString()} of ${T.kcal.toLocaleString()} eaten</div></div>
+      <div><div class="dlbl">Protein left</div><div class="dbig num">${pLeft>0?pLeft+'g':'✓'}</div><div class="dbar p"><i style="width:${pct(tot.p/T.p)}%"></i></div><div class="dsm">${tot.p}g of ${T.p}g eaten</div></div>
+    </div>${tot.n?fits:'<div class="hint" style="margin:10px 0 0">Tap what you eat below. The numbers update as you go.</div>'}</div>`;
+  const slotCard=s=>{
+    const v=f.meals[s.k], cur=optOf(s.k,v)||s.opts[0], skip=s.k==='dessert' && din && din.noDessert;
+    if(skip) return `<div class="ex"><div class="ex-h"><div><div class="ex-name">${esc(s.title)}</div><div class="ex-target">Included in tonight's pizza</div></div><div class="ex-count">–</div></div><div class="food-lines" style="margin-bottom:6px">The dough already uses the Greek yoghurt, so it's left out of today's total.</div></div>`;
     return `<div class="ex ${v?'complete':''}">
-      <div class="ex-h"><div><div class="ex-name">${esc(m.title)}</div><div class="ex-target">${esc(m.time)}${m.sub?' · '+esc(m.sub):''}</div></div><div class="ex-count num">~${m.kcal} kcal · ${m.p}g</div></div>
-      <div class="cardio ${v?'on':''}"><div class="food-lines" style="flex:1;margin:0">${m.lines.map(esc).join('<br>')}</div><button class="tick" data-act="food" data-k="${m.k}" data-v="1">${TICK}<span>${v?'Eaten':'Tick'}</span></button></div>
+      <div class="ex-h"><div><div class="ex-name">${esc(s.title)}</div><div class="ex-target">${esc(s.when)}</div></div><div class="ex-count num">${v?'✓ ':''}${cur.kcal} kcal · ${cur.p}g</div></div>
+      <div class="chips">${s.opts.map(o=>`<button class="${v===o.v?'on':''}" data-act="meal" data-k="${s.k}" data-v="${o.v}">${v===o.v?'✓ ':''}${esc(o.n)}</button>`).join('')}</div>
+      <div class="food-lines">${cur.lines.map(esc).join('<br>')}${cur.note?`<br><span style="color:var(--faint)">${esc(cur.note)}${s.k==='bfast'?' · '+salmonWeek()+' this week':''}</span>`:''}</div>
+      ${cur.recipe?`<button class="link" style="margin:6px 0 4px" data-act="dopen" data-r="${cur.recipe}" data-jump="1">Full recipe ›</button>`:''}
     </div>`;
   };
+  const extras=`<div class="card"><h3>Extras</h3><div class="sub">Anything outside the plan: rice, fruit, a snack, a drink.</div>
+    ${f.extras.length?`<div style="margin-top:8px">${f.extras.map((x,i)=>`<div class="xrow"><span>${esc(x.n)}</span><span class="num" style="margin-left:auto;color:var(--muted)">${x.kcal} kcal · ${x.p}g</span><button data-act="xdel" data-i="${i}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join('')}</div>`:''}
+    <div class="chips">${QUICK.map((q,i)=>`<button data-act="xadd" data-i="${i}">+ ${esc(q.n)}<small>${q.kcal}</small></button>`).join('')}</div>
+    <div class="sec" style="margin:16px 0 6px;font-size:14px">Something else</div>
+    <div style="display:flex;gap:6px"><input class="in" id="x-n" placeholder="What" style="flex:2"><input class="in" id="x-k" inputmode="numeric" placeholder="kcal" style="flex:1"><input class="in" id="x-p" inputmode="numeric" placeholder="Protein g" style="flex:1"></div>
+    <button class="btn btn-quiet" style="margin-top:8px;padding:11px" data-act="xcustom">Add</button></div>`;
+  // last 7 days
+  const days=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=ds(d), tt=dayTotals((D.food||{})[k]); days.push({k,d,tt}); }
+  const logged=days.filter(x=>x.tt.n), avgK=logged.length?Math.round(logged.reduce((a,x)=>a+x.tt.kcal,0)/logged.length):null, avgP=logged.length?Math.round(logged.reduce((a,x)=>a+x.tt.p,0)/logged.length):null;
+  const top=Math.max(T.kcal*1.25, ...days.map(x=>x.tt.kcal));
+  const week=`<div class="card"><h3>Last 7 days</h3><div class="sub">${logged.length?`Average ${avgK.toLocaleString()} kcal and ${avgP}g protein over ${logged.length} logged day${logged.length>1?'s':''}`:'Log a few days to see your average'}</div>
+    <div class="wk7"><div class="tgt" style="bottom:${(T.kcal/top*100).toFixed(1)}%"></div>${days.map(x=>{ const h=x.tt.n?Math.max(4,x.tt.kcal/top*100):0, c=!x.tt.n?'':x.tt.kcal>T.kcal+150?'over':x.tt.p>=T.pMin?'hit':''; return `<div class="b"><i class="${c}" style="height:${h.toFixed(1)}%"></i><span>${x.k===t?'Today':fmt(x.k,{weekday:'short'}).slice(0,2)}</span></div>`; }).join('')}</div>
+    <div class="dsm" style="margin-top:8px"><span class="key hit"></span>On target, protein 140g+ &nbsp; <span class="key over"></span>Over by 150+ &nbsp; Dashed line: ${T.kcal.toLocaleString()} kcal</div></div>`;
+  const recipe=(id)=>{ const r=RECIPES[id], open=DOPEN===id;
+    return `<div class="recipe" id="rcp-${id}"><button class="wu-head" data-act="dopen" data-r="${id}"><span><span class="ex-name" style="font-size:16px">${esc(r.t)}</span><span class="ex-target" style="display:block">${esc(r.sub)}</span></span><span class="wu-chev ${open?'open':''}">›</span></button>
+      ${open?`<div class="rmacro">${esc(r.macro)}</div><h4>Ingredients</h4><ul>${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Method</h4><ol>${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h4>Tips</h4><ul class="tips">${r.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`; };
+  const recipes=`<div class="card"><h3>Recipes</h3><div class="sub">Every amount is weighed. Pancakes swap for the shake; pizza swaps for dinner and the yoghurt.</div>${['pancakes','pizza','shake','steak'].map(recipe).join('')}</div>`;
   const tickRow=(k,label,sub)=>`<div class="cardio ${f[k]?'on':''}"><div class="rx">${esc(label)}${sub?`<div class="md">${esc(sub)}</div>`:''}</div><button class="tick" data-act="food" data-k="${k}" data-v="1">${TICK}<span>${f[k]?'Done':'Tick'}</span></button></div>`;
-  $('diet').innerHTML = `
-    <div class="stats">
-      <div class="stat"><div class="stat-v num">${tot.kcal.toLocaleString()}<small>/ ${PH().kcal.toLocaleString()}</small></div><div class="stat-l">Calories ticked today</div><div class="stat-d">Estimates</div></div>
-      <div class="stat"><div class="stat-v num">${tot.p}<small>/ 165g</small></div><div class="stat-l">Protein ticked today</div><div class="stat-d">Aim for 140g minimum</div></div>
+  const supps=`<div class="card"><h3>Supplements</h3>${tickRow('creatine','Creatine monohydrate','5g, any time of day')}${vitDSeason()?tickRow('vitd','Vitamin D3','10 micrograms, October to March'):''}</div>`;
+  const rules=`<div class="card"><h3>Rules</h3><div class="food-lines" style="margin-top:8px">
+      <b>Weigh it:</b> oats, peanut butter, butter, flour, cheese and meat (raw). Guessing is where the missing calories came from before.<br>
+      <b>Meal out:</b> one a week is fine. Keep that day under about ${(T.kcal+350).toLocaleString()} kcal.<br>
+      <b>Check every Monday:</b> 7-day average weight down 0.25–0.75kg means keep going. Flat for 2 weeks: oats down to 25g and no peanut butter. Dropping more than 0.8kg a week: add ½ pack of rice on leg days.<br>
+      <b>Salmon:</b> up to 4 breakfasts a week.
     </div>
-    ${dow===0 ? `<div class="card"><h3>Football fuelling</h3>${FOOTBALL_FOOD.map(x=>tickRow(x.k,x.title,x.lines[0])).join('')}</div>`:''}
-    ${mealsToday().map(card).join('')}
-    <div class="card">
-      <h3>Supplements</h3>
-      ${tickRow('creatine','Creatine monohydrate','5g, any time of day')}
-      ${vitDSeason()?tickRow('vitd','Vitamin D3','10 micrograms, October to March'):''}
-    </div>
-    <div class="card">
-      <h3>This week</h3>
-      <div class="list-row"><span>Salmon breakfasts</span><span class="num ${salmon>4?'up':''}">${salmon} of 4${salmon>4?' · over the limit':''}</span></div>
-    </div>
-    <div class="card">
-      <h3>Rules</h3>
-      <div class="food-lines" style="margin-top:8px">
-        <b>Phase ${phaseN()}: ${esc(PH().name)}.</b> ${esc(PH().food)}<br>
-        ${esc(PH().scale)}<br>
-        ${esc(PH().fix)}<br>
-        Creatine adds about 1kg of water in the first two weeks. Don't read it as fat.<br>
-        Salmon max 4 breakfasts a week.
-      </div>
-    </div>`;
+    <div class="sec" style="margin:16px 0 6px;font-size:14px">Daily targets</div>
+    <div style="display:flex;gap:6px;align-items:flex-end"><label class="field"><span>Calories</span><input class="in" id="d-tk" inputmode="numeric" value="${T.kcal}"></label><label class="field"><span>Protein (g)</span><input class="in" id="d-tp" inputmode="numeric" value="${T.p}"></label><button class="btn btn-quiet" style="width:auto;padding:10px 16px" data-act="dtarget">Save</button></div></div>`;
+  $('diet').innerHTML = `<div class="dcol">${sum}<div class="sec">Today's meals</div>${SLOTS.map(slotCard).join('')}${extras}</div><div class="dcol">${week}${recipes}${supps}${rules}</div>`;
+}
+function dietAct(a,el){
+  const f=foodDay(today());
+  if(a==='meal'){ const k=el.dataset.k, v=el.dataset.v; if(f.meals[k]===v) delete f.meals[k]; else f.meals[k]=v; save(); diet(); return true; }
+  if(a==='xadd'){ const q=QUICK[+el.dataset.i]; f.extras.push({n:q.n,kcal:q.kcal,p:q.p}); save(); diet(); toast('Added '+q.n); return true; }
+  if(a==='xdel'){ f.extras.splice(+el.dataset.i,1); save(); diet(); return true; }
+  if(a==='xcustom'){ const n=($('x-n').value||'').trim()||'Extra', k=Math.round(+$('x-k').value||0), p=Math.round(+$('x-p').value||0); if(!k){ toast('Enter the calories'); return true; } f.extras.push({n,kcal:k,p}); save(); diet(); toast('Added '+n); return true; }
+  if(a==='dopen'){ const r=el.dataset.r; DOPEN = (DOPEN===r && !el.dataset.jump) ? null : r; diet(); if(el.dataset.jump){ const x=$('rcp-'+r); if(x) x.scrollIntoView({behavior:'smooth',block:'start'}); } return true; }
+  if(a==='dtarget'){ const k=Math.round(+$('d-tk').value||0), p=Math.round(+$('d-tp').value||0); if(k<1200||k>5000||p<50||p>300){ toast('Check the numbers'); return true; } D.settings.kcalTarget=k; D.settings.pTarget=p; save(); tab('diet'); toast('Targets saved'); return true; }
+  return false;
 }
 
 // ---------- WARM-UP ----------
@@ -1508,6 +1582,7 @@ document.addEventListener('click', e=>{
   else if(a==='rprev'){ plGo(PL.i-1, PL.run); }
   else if(a==='rest-skip') stopRest();
   else if(a==='rest-add'){ rEnd+=30000; $('rest').classList.remove('over'); }
+  else if(dietAct(a,el)){}
   else if(a==='food'){ const f=foodDay(today()), k=el.dataset.k, v=el.dataset.v; f[k] = f[k]===(v==='1'?true:v) ? null : (v==='1'?true:v); save(); diet(); }
   else if(a==='pseg') progress(el.dataset.p);
   else if(a==='toggle-hist') $('h-'+el.dataset.ts).classList.toggle('open');
