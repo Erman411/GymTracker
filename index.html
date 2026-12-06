@@ -399,7 +399,7 @@ select.in{background-image:none}
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 4 Dec 2026 (more recipes, meal dropdowns). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 6 Dec 2026 (skip deload). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -790,8 +790,12 @@ const mondayOf=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate(
 function block(on){
   const start = D.startDate || (D.history.find(h=>!h.old)||{}).date || today();
   const w = Math.max(0, Math.round((mondayOf(on?parse(on):new Date()) - mondayOf(parse(start)))/(7*864e5)));
+  const mon = ds(mondayOf(on?parse(on):new Date()));
+  // a skipped deload runs as a repeat of week 5
+  if(w%6===5 && ((D.settings||{}).skipDeload||[]).includes(mon)) return {week:5, block: Math.floor(w/6)+1, deload:false, skipped:true};
   return {week: w%6+1, block: Math.floor(w/6)+1, deload: w%6===5};
 }
+function nextDeload(){ const d=mondayOf(new Date()); for(let i=0;i<7;i++){ const x=new Date(d); x.setDate(d.getDate()+i*7); const k=ds(x), start=D.startDate || (D.history.find(h=>!h.old)||{}).date || today(); const w=Math.max(0,Math.round((mondayOf(x)-mondayOf(parse(start)))/(7*864e5))); if(w%6===5) return k; } return null; }
 const rx = it => { const b=block(); return RX[it.rx] ? RX[it.rx](b.week,b.block) : it.rx; };
 const isRehabItem = it => /^r_/.test(it.id||'');
 function spec(it){ const b=block(); if(it.wk) return WK[it.wk](b.week); if(isRehabItem(it)) return {sets:it.sets, reps:it.reps, rt:it.rt}; return {sets:b.deload?2:(it.sets + (rehabOn() && it.main ? 1 : 0)), reps:it.reps, rt:it.rt}; }
@@ -1252,6 +1256,9 @@ function rehabCard(){
       ${RETURN_CHECKS.map(([k,l])=>`<div class="cardio ${ck[k]?'on':''}"><div class="rx">${esc(l)}</div><button class="tick" data-act="rehab-check" data-k="${k}">${TICK}<span>${ck[k]?'Yes':'Not yet'}</span></button></div>`).join('')}
       ${passed===4?'<div class="banner info" style="margin-top:10px">All four passed. You can turn rehab mode off and go back to the normal plan, starting legs at about 70% of your old weights.</div>':''}`;
   }
+  const nd=nextDeload(), sk=nd && (D.settings.skipDeload||[]).includes(nd), b=block();
+  h+=`<div class="sec" style="margin:18px 0 6px">Deload</div><div class="sub">Block ${b.block}, week ${b.week}${b.deload?' (deload this week)':''}. ${nd?(sk?`The deload for the week of ${fmt(nd,{day:'numeric',month:'short'})} is skipped: that week repeats week 5, then a new block starts.`:`Next deload: week of ${fmt(nd,{day:'numeric',month:'short'})}.`):''}</div>
+    ${nd?`<button class="btn btn-quiet" style="margin-top:10px" data-act="deload-skip" data-w="${nd}">${sk?'Undo: keep the deload':'Skip next deload (after time off)'}</button>`:''}`;
   const fo=footballOff();
   h+=`<div class="sec" style="margin:18px 0 6px">Football</div><div class="sub">${fo?'Paused. Sunday is a light gym session: incline walk, shoulders, arms, calves and core, then the hamstring routine.':'On. Sunday is match day.'}</div>
     <button class="btn btn-quiet" style="margin-top:10px" data-act="football-toggle">${fo?'Football is back: restore Sundays':'Pause football: Sunday becomes a light gym session'}</button>`;
@@ -1657,6 +1664,7 @@ document.addEventListener('click', e=>{
     if(!row && isNaN(k) && !note){ toast('Enter at least one result'); return; }
     D.tests.push({date:today(),row:row||null,ktw:isNaN(k)?null:k,note:note||null}); save(); toast('Retest saved'); pTests();
   }
+  else if(a==='deload-skip'){ const w=el.dataset.w; D.settings.skipDeload=D.settings.skipDeload||[]; const i=D.settings.skipDeload.indexOf(w); if(i>=0) D.settings.skipDeload.splice(i,1); else D.settings.skipDeload.push(w); save(); rehabCard(); toast(i>=0?'Deload is back on':'Deload skipped: that week runs as normal'); }
   else if(a==='football-toggle'){ D.settings.footballOff=!footballOff(); save(); rehabCard(); toast(D.settings.footballOff?'Football paused: Sunday is now a light gym session':'Football is back on Sundays'); }
   else if(a==='rehab-toggle'){
     const r=D.settings.rehab=D.settings.rehab||{};
