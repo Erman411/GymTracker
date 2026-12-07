@@ -399,7 +399,7 @@ select.in{background-image:none}
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 7 Dec 2026 (shrugs added). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 7 Dec 2026 (programme review). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -477,7 +477,7 @@ const S = {
   engine:{name:'Engine day',focus:'Run, intervals, core',color:'#E4572E',stretch:'lower',items:[
     {id:'fri_run',name:'Run',type:'c',rx:'friRun',note:'Easy: you can talk in full sentences. Treadmill at 1%, run about 5–6mph, walk about 3.5mph. Progress by time, not speed.'},
     {id:'fri_row',name:'Rower intervals',type:'c',rx:'friRow',note:'Damper 4–6. Same pace every round, about 2:03–2:05 per 500m to start. Round 1 should feel almost too easy. Note your average hard split.'},
-    {id:'abcrunch',name:'Ab crunch machine',type:'w',sets:3,reps:'10–15',rt:15,rest:60,from:'abwheel',note:'Curl your ribs towards your hips, don\'t pull with your arms, 2 seconds back up.'},
+    {id:'abcrunch',name:'Ab crunch machine',type:'w',sets:3,reps:'8–12',rt:12,rest:60,from:'abwheel',note:'Curl your ribs towards your hips, don\'t pull with your arms, 2 seconds back up.'},
     {id:'sideplank',name:'Side plank',type:'t',sets:3,reps:'30–45 sec each side',rt:45,rest:45},
   ]},
   recovery:{name:'Recovery',focus:'Easy bike + mobility',color:'#7B8794',stretch:null,items:[
@@ -491,8 +491,8 @@ const S = {
     {id:'shrug',name:'Shrug (dumbbell or machine)',type:'w',sets:3,reps:'12–15',rt:15,rest:60,from:'l2_shrug',note:'Straight up towards your ears, hold 1 second at the top, lower slowly. No rolling the shoulders.'},
     {id:'sun_hammer',name:'Hammer curl',type:'w',sets:3,reps:'10–12',rt:12,rest:0,note:'Superset: go straight into the cable triceps extension.'},
     {id:'sun_tri',name:'Single-arm cable triceps extension',type:'w',sets:3,reps:'12 each arm',rt:12,rest:60},
-    {id:'sun_calf',name:'Standing calf raise',type:'w',sets:3,reps:'12–15',rt:15,rest:60,note:'Full stretch at the bottom, 1-second pause at the top.'},
-    {id:'hlr',name:'Leg raise (any level)',type:'bw',sets:3,reps:'10–15',rt:15,rest:60,note:'Reverse crunch or captain\'s chair. Slow on the way down.'},
+    {id:'calfw',name:'Weighted calf raise',type:'w',sets:3,reps:'10–15',rt:15,rest:60,note:'Calf raise machine, or stand on a step holding a dumbbell. Pick a weight where 10–15 reps is hard. Full stretch at the bottom, 1-second pause at the top.'},
+    {id:'hangleg',name:'Hanging leg raise',type:'w',sets:3,reps:'8–12',rt:12,rest:60,note:'Hang from a bar (or use the captain\'s chair) and raise straight legs, or knees to chest if that\'s too hard. Log 0 kg. Once 12 is easy, hold a light dumbbell between your feet.'},
   ]},
   football:{name:'Football',focus:'11-a-side, 90 min',color:'#1B7F3B',football:true,items:[]},
   // ---- hamstring rehab mode (Settings) ----
@@ -500,7 +500,7 @@ const S = {
     {id:'r_iso1',name:'Heel-press isometric',type:'t',sets:5,reps:'10 sec at about 30% effort',rt:10,rest:30,note:'Lie on your back, knee bent. Press your heel down into the floor and hold. Pain must stay at 3/10 or below. Repeat this 2–3 times a day.'},
     {id:'r_walk1',name:'Easy walk',type:'c',rx:'10–20 min, short steps, only if pain stays at 3/10 or below'},
     {id:'r_ice',name:'Ice',type:'c',rx:'10–15 min, 2–3 times a day for the first 3 days. No heat, massage or stretching.'},
-    {id:'abcrunch',name:'Ab crunch machine',type:'w',sets:3,reps:'10–15',rt:15,rest:60,from:'abwheel',note:'Curl your ribs towards your hips, don\'t pull with your arms, 2 seconds back up.'},
+    {id:'abcrunch',name:'Ab crunch machine',type:'w',sets:3,reps:'8–12',rt:12,rest:60,from:'abwheel',note:'Curl your ribs towards your hips, don\'t pull with your arms, 2 seconds back up.'},
     {id:'pallof',name:'Pallof press',type:'w',sets:3,reps:'10 each side',rt:10,rest:45},
   ]},
   rehab2:{name:'Hamstring rehab',focus:'Phase 2: rebuild',color:'#C2410C',stretch:'rsafe',rehab:true,items:[
@@ -509,7 +509,7 @@ const S = {
     {id:'r_bridge1',name:'Single-leg glute bridge',type:'bw',sets:3,reps:'8 each leg',rt:8,rest:45,note:'Start on the good leg. Match reps on both sides before phase 3.'},
     {id:'r_iso2',name:'Heel-press isometric (harder)',type:'t',sets:4,reps:'20 sec at 50–70% effort',rt:20,rest:45,note:'Straighten the knee a little more each session as it allows.'},
     {id:'r_curl',name:'Leg curl (rehab)',type:'w',sets:3,reps:'12',rt:12,rest:60,note:'Very light to start. Pain 3/10 or below, and no worse the next morning.'},
-    {id:'abcrunch',name:'Ab crunch machine',type:'w',sets:3,reps:'10–15',rt:15,rest:60,from:'abwheel',note:'Curl your ribs towards your hips, don\'t pull with your arms, 2 seconds back up.'},
+    {id:'abcrunch',name:'Ab crunch machine',type:'w',sets:3,reps:'8–12',rt:12,rest:60,from:'abwheel',note:'Curl your ribs towards your hips, don\'t pull with your arms, 2 seconds back up.'},
     {id:'sideplank',name:'Side plank',type:'t',sets:3,reps:'30–45 sec each side',rt:45,rest:45},
   ]},
   rehab3:{name:'Hamstring rehab',focus:'Phase 3: return',color:'#C2410C',stretch:'hamflex',rehab:true,items:[
@@ -952,6 +952,8 @@ function openSession(sid, onDate){
   document.querySelector('main').scrollTop=0;
   renderSession();
 }
+// weight step for accessories: dumbbells go up 2kg, kettlebells 4kg, cables, machines and bars 2.5kg
+function stepOf(it){ const n=(it.name||'')+' '+(it.id||''); if(/kettlebell|kbswing/i.test(n)) return 4; if(/dumbbell|\bDB\b|dbpress|csrow|inclinedb|revlunge|bss|inclinecurl|hammer|latraise/i.test(n) && !/cable|machine/i.test(n)) return 2; return 2.5; }
 function prefill(it,i){
   const b=block(), sp=spec(it), last=lastOf(it, D.draft.editTs, !b.deload && !it.wk && !isRehabItem(it));
   if(!last){ const o=oldLift(it); if(o) return {w:o.start,r:sp.rt||'',hint:'Starting at '+Math.round((it.pct||0.5)*100)+'% of your old '+o.w+' kg'}; return {w:'',r:sp.rt||'',s:it.type==='t'?(sp.rt||''):'',hint:''}; }
@@ -961,7 +963,8 @@ function prefill(it,i){
   const hitAll = sp.rt && last.sets.length>=sp.sets && last.sets.every(x=>x.r>=sp.rt);
   if(b.deload && w>0 && !it.wk && !isRehabItem(it)){ w=round25(w*0.6); hint='Deload: about 60% of last time'; }
   else if(it.inc && hitAll){ w=w+it.inc; hint='You hit every rep last time: +'+it.inc+' kg'; }
-  else if(!it.inc && !it.wk && hitAll){ hint='You hit the top of the range last time: try a little more weight'; }
+  else if(!it.inc && !it.wk && hitAll && it.type==='w' && w>0 && !isRehabItem(it)){ const st=stepOf(it); w=Math.round((w+st)*10)/10; hint='You hit the top of the range last time: +'+st+' kg'+(st===2.5&&!it.bar?' (or the next weight up on the stack)':''); }
+  else if(!it.inc && !it.wk && hitAll){ hint='You hit the top of the range last time: add reps or a little weight'; }
   return {w, r: it.wk ? sp.rt : (sp.rt || ls.r || ''), hint};
 }
 function renderSession(){
@@ -1176,23 +1179,23 @@ function pHistory(){
 
 /* ============ PHASES ============ */
 const PHASES = [
-  {n:1,name:'Recomp',short:'Lose fat, build muscle',w:76,bf:15,time:'About 4–6 months',kcal:2550,
-   aim:'Get to about 76kg at 15% body fat',
-   scale:'Weekly scale average drifts down slowly, about 0.1–0.25kg a week, while your lifts go up.',
-   train:'Train the plan exactly as it is.',
-   food:'Eat the full menu, about 2,550 kcal.',
-   fix:'Not dropping after 3 weeks? Remove the Nakd bar and half a banana at lunch.'},
-  {n:2,name:'Lean build',short:'Add muscle slowly',w:82.5,bf:15,time:'About 15–20 months',kcal:2950,
-   aim:'Build up to about 82–83kg, keeping body fat around 15%',
-   scale:'Weekly scale average climbs slowly, about 0.25–0.5kg a month. Faster than that is mostly fat.',
+  {n:1,name:'Cut',short:'Get lean first',w:74,bf:13,time:'About 4–5 months, to around March',kcal:2250,
+   aim:'Get to about 74kg at 12–13% body fat',
+   scale:'Weekly scale average drops about 0.25–0.75kg a week.',
+   train:'Train the plan as it is. Keep the weights heavy: drop reps before you drop weight.',
+   food:'About 2,250 kcal and 150–170g protein a day, weighed and logged in the Diet tab.',
+   fix:'Flat for 2 weeks? Oats down to 25g and no peanut butter (about 150–200 kcal less). Losing more than 0.8kg a week? Add ½ pack of rice on leg days.'},
+  {n:2,name:'Lean build',short:'Add muscle slowly',w:82,bf:15,time:'About 12–18 months',kcal:2950,
+   aim:'Build up slowly to about 82kg, keeping body fat at 15% or under',
+   scale:'Weekly scale average climbs about 0.25–0.5kg a month. Faster than that is mostly fat.',
    train:'Add 1 set to squats, lunges and split squats so your legs grow in proportion. Everything else stays the same.',
-   food:'About 400 kcal more than phase 1: 150g cooked rice with dinner, plus 1 extra egg and 20g more oats.',
+   food:'About 700 kcal more than the cut: ½ pack of rice with dinner, 25g more oats and 16g more peanut butter in the shake, an extra egg, a banana, and the protein mousse instead of plain yoghurt.',
    fix:'Not climbing after 3 weeks? Add another 100–150 kcal. Climbing faster than 0.5kg a month? Take 100–150 off.'},
-  {n:3,name:'Cut',short:'Strip the last fat',w:80,bf:12,time:'About 2–3 months',kcal:2300,
-   aim:'Finish at 80kg and 12% body fat',
+  {n:3,name:'Final cut',short:'Strip the last fat',w:80,bf:12,time:'About 2–3 months',kcal:2400,
+   aim:'Finish at about 80kg and 12% body fat',
    scale:'Weekly scale average drops about 0.25–0.5kg a week.',
    train:'Keep the weights heavy. Back to the phase 1 leg sets.',
-   food:'Remove the Nakd bar and half the bananas at lunch, about 2,300 kcal. Protein stays at 165g.',
+   food:'Back to roughly the phase 1 menu with a little more food, about 2,400 kcal. Protein stays at 165g.',
    fix:'Lifts dropping two weeks in a row? Add back 100–150 kcal.'},
 ];
 const phaseN = () => Math.min(3, Math.max(1, D.settings.phase||1));
@@ -1206,7 +1209,7 @@ function pct(start,now,target){ if(start==null||now==null||start===target) retur
 function phaseReady(){
   const p=phaseN(), fs=D.body.filter(b=>b.bf), ws=D.body.filter(b=>b.w);
   const f=fs.length?fs[fs.length-1].bf:null, w=ws.length?ws[ws.length-1].w:null;
-  if(p===1 && f!=null && f<=15) return 'You\'ve hit around 15% body fat. Check it again next week, and if it holds, you\'re ready for phase 2.';
+  if(p===1 && f!=null && f<=13) return 'You\'re at about 13% body fat. Check it again next week, and if it holds, you\'re ready for the lean build.';
   if(p===2 && w!=null && w>=82) return 'You\'re at about 82kg. Ready to cut: move to phase 3.';
   if(p===3 && f!=null && f<=12) return 'That\'s the goal: about 12% body fat. Brilliant work.';
   return null;
@@ -1676,7 +1679,7 @@ document.addEventListener('click', e=>{
   }
   else if(a==='rehab-phase'){ D.settings.rehab.phase=+el.dataset.n; save(); rehabCard(); toast('Rehab phase '+el.dataset.n+': '+REHAB_PHASES[+el.dataset.n-1].name); }
   else if(a==='rehab-check'){ const r=D.settings.rehab; r.checks=r.checks||{}; r.checks[el.dataset.k]=!r.checks[el.dataset.k]; save(); rehabCard(); }
-  else if(a==='set-phase'){ const n=+el.dataset.n; if(n===phaseN()) return; if(!confirm('Move to phase '+n+': '+PHASES[n-1].name+'? Your targets and calories will change.')) return; D.settings.phase=n; D.settings.phaseStart=today(); save(); toast('Phase '+n+': '+PHASES[n-1].name); if(TAB==='settings') $('s-phases').innerHTML=phasePicker(); else if(TAB==='progress') pBody(); }
+  else if(a==='set-phase'){ const n=+el.dataset.n; if(n===phaseN()) return; if(!confirm('Move to phase '+n+': '+PHASES[n-1].name+'? Your targets and calories will change.')) return; D.settings.phase=n; D.settings.phaseStart=today(); D.settings.kcalTarget=PHASES[n-1].kcal; save(); toast('Phase '+n+': '+PHASES[n-1].name); if(TAB==='settings') $('s-phases').innerHTML=phasePicker(); else if(TAB==='progress') pBody(); }
   else if(a==='save-settings'){
     const tw=parseFloat($('s-tw').value), tf=parseFloat($('s-tf').value), sd=$('s-start').value;
     if(!isNaN(tw)) D.settings.targetWeight=tw; if(!isNaN(tf)) D.settings.targetFat=tf; if(sd) D.startDate=sd;
