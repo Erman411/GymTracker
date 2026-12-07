@@ -399,7 +399,7 @@ select.in{background-image:none}
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 6 Dec 2026 (skip deload). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 7 Dec 2026 (shrugs added). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -470,6 +470,7 @@ const S = {
     {id:'kbswing',name:'Kettlebell swing',type:'w',sets:3,reps:'10',rt:10,rest:60,note:'Explosive hips, not a squat.'},
     {id:'deadlift',name:'Deadlift',type:'w',bar:true,sets:4,reps:'4',rt:4,rest:150,inc:5,main:true,note:'Trap bar if available.'},
     {id:'bss',name:'Bulgarian split squat',type:'w',sets:3,reps:'8 each leg',rt:8,rest:90},
+    {id:'shrug',name:'Shrug (dumbbell or machine)',type:'w',sets:3,reps:'12–15',rt:15,rest:60,from:'l2_shrug',note:'Straight up towards your ears, hold 1 second at the top, lower slowly. No rolling the shoulders.'},
     {id:'nordic',name:'Nordic hamstring curl',type:'bw',wk:'nordic',rest:120,note:'Hook your heels under a lat pulldown pad, a locked Smith bar or a loaded barbell, pad under your knees. Lower as slowly as you can, catch yourself, push back up.'},
     {id:'pallof',name:'Pallof press',type:'w',sets:3,reps:'10 each side',rt:10,rest:45},
   ]},
@@ -487,6 +488,7 @@ const S = {
     {id:'sun_walk',name:'Incline walk',type:'c',rx:'30 min. Treadmill at 10–12% incline, about 5–5.5 km/h. Brisk but you can still talk. Replaces the calories from football.'},
     {id:'sun_lat',name:'Cable or machine lateral raise',type:'w',sets:3,reps:'12–15',rt:15,rest:60,note:'Light and strict. Lead with the elbows, stop at shoulder height.'},
     {id:'sun_rdf',name:'Rear delt fly',type:'w',sets:3,reps:'15',rt:15,rest:60,note:'Machine or dumbbells. Squeeze the back of the shoulders, no swinging.'},
+    {id:'shrug',name:'Shrug (dumbbell or machine)',type:'w',sets:3,reps:'12–15',rt:15,rest:60,from:'l2_shrug',note:'Straight up towards your ears, hold 1 second at the top, lower slowly. No rolling the shoulders.'},
     {id:'sun_hammer',name:'Hammer curl',type:'w',sets:3,reps:'10–12',rt:12,rest:0,note:'Superset: go straight into the cable triceps extension.'},
     {id:'sun_tri',name:'Single-arm cable triceps extension',type:'w',sets:3,reps:'12 each arm',rt:12,rest:60},
     {id:'sun_calf',name:'Standing calf raise',type:'w',sets:3,reps:'12–15',rt:15,rest:60,note:'Full stretch at the bottom, 1-second pause at the top.'},
