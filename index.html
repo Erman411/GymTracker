@@ -399,7 +399,7 @@ select.in{background-image:none}
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 7 Dec 2026 (programme review). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 11 Dec 2026 (gentler Friday run). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -423,7 +423,10 @@ const RX = {
   friRun:(w,b)=>{
     if(w===6) return b===1 ? '15 min easy (deload)' : '20 min easy (deload)';
     if(b===1) return ['5 rounds: 3 min run / 2 min walk','5 rounds: 4 min run / 1 min walk','2 rounds: 10 min run / 2 min walk','20 min continuous','25 min continuous'][w-1];
-    return Math.min(40, 25 + 3*((b-2)*5 + w)) + ' min continuous';
+    // reset on 7 Dec 2026 after the trip and illness: run-walk this week, then +3 min a week up to 40
+    const k=Math.round((mondayOf(new Date())-mondayOf(new Date(2026,11,7)))/(7*864e5));
+    if(k<=0) return '4 rounds: 8 min run / 2 min walk (or 25–30 min continuous)';
+    return Math.min(40, 27 + 3*k) + ' min continuous (walk breaks are fine)';
   },
   friRow:w=>['5 rounds: 1 min hard / 1 min easy','5 rounds: 1 min hard / 1 min easy','6 rounds: 1 min hard / 1 min easy','6 rounds: 1 min hard / 1 min easy','7 rounds: 1 min hard / 1 min easy','3 rounds: 1 min hard / 1 min easy'][w-1],
   wedInt:w=>['Bike: 6 rounds, 30s hard / 90s easy','Bike: 6 rounds, 30s hard / 90s easy','Treadmill: 8 rounds, 30s hard / 60s easy','Treadmill: 8 rounds, 30s hard / 60s easy','Treadmill: 10 rounds, 20s hard / 40s easy','Bike: 4 rounds, 30s hard / 90s easy'][w-1],
@@ -475,7 +478,7 @@ const S = {
     {id:'pallof',name:'Pallof press',type:'w',sets:3,reps:'10 each side',rt:10,rest:45},
   ]},
   engine:{name:'Engine day',focus:'Run, intervals, core',color:'#E4572E',stretch:'lower',items:[
-    {id:'fri_run',name:'Run',type:'c',rx:'friRun',note:'Easy: you can talk in full sentences. Treadmill at 1%, run about 5–6mph, walk about 3.5mph. Progress by time, not speed.'},
+    {id:'fri_run',name:'Run',type:'c',rx:'friRun',note:'Easy: you can talk in short sentences. Treadmill at 1%, run about 5.3–5.6mph, walk about 3.5mph. Progress by time, not speed: if you have to stop, slow down next time.'},
     {id:'fri_row',name:'Rower intervals',type:'c',rx:'friRow',note:'Damper 4–6. Same pace every round, about 2:03–2:05 per 500m to start. Round 1 should feel almost too easy. Note your average hard split.'},
     {id:'abcrunch',name:'Ab crunch machine',type:'w',sets:3,reps:'8–12',rt:12,rest:60,from:'abwheel',note:'Curl your ribs towards your hips, don\'t pull with your arms, 2 seconds back up.'},
     {id:'sideplank',name:'Side plank',type:'t',sets:3,reps:'30–45 sec each side',rt:45,rest:45},
