@@ -143,6 +143,10 @@ textarea.in{resize:none;min-height:64px}
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .opt button{padding:11px 6px;border-radius:var(--r-sm);background:var(--surface2);border:1px solid var(--line);font-size:14px;font-weight:600}
 .opt button.on{background:var(--good);border-color:var(--good);color:#fff}
+.tl-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:3px 0}
+.tl-row .tl-sets{color:var(--faint)}
+.tl-row b{font-weight:650;white-space:nowrap;color:var(--ink)}
+.tl-row b.up{color:var(--good)}
 .food-lines{font-size:14px;color:var(--muted);line-height:1.6;margin-top:10px}
 .dcol{min-width:0}
 .dsum-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -399,14 +403,13 @@ select.in{background-image:none}
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 14 Dec 2026 (move deload). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 15 Dec 2026 (weights on Today, no Diet tab). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
 
   <nav><div class="nav-in">
     <button class="nav-btn on" data-act="tab" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
-    <button class="nav-btn" data-act="tab" data-t="diet"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-1.7 1-3 3.2-3 6.5V13h3v8"/></svg>Diet</button>
     <button class="nav-btn" data-act="tab" data-t="progress"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 15v-4M12 15V6M17 15v-7"/></svg>Progress</button>
     <button class="nav-btn" data-act="tab" data-t="mobility"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 9.5l7 1 7-1M12 10.5V15l-3.5 6M12 15l3.5 6"/></svg>Stretch</button>
     <button class="nav-btn" data-act="tab" data-t="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Settings</button>
@@ -854,7 +857,10 @@ function home(){
   const done = entriesOn(t).some(h=>h.sessionId===sid);
   const draft = D.draft && D.draft.date===t;
   const preview = s.football ? 'Warm up on the pitch, play, cool down after.' :
-    itemsOf(sid).map(i0=>{const i=i0.type==='c'?i0:eff(i0);const p=i.type==='c'?null:spec(i);return esc(i.name)+(i.type==='c'?': '+esc(rx(i)):' '+p.sets+' × '+esc(p.reps));}).join('<br>');
+    itemsOf(sid).map(i0=>{const i=i0.type==='c'?i0:eff(i0);
+      if(i.type==='c') return `<div class="tl-row"><span>${esc(i.name)}: ${esc(rx(i))}</span></div>`;
+      const p=spec(i), pw=planW(i), up=pw && /\+/.test(pw.hint||'');
+      return `<div class="tl-row"><span>${esc(i.name)} <span class="tl-sets">${p.sets} × ${esc(p.reps)}</span></span>${pw&&+pw.w>0?`<b class="num ${up?'up':''}">${pw.w} kg${up?' ↑':''}</b>`:''}</div>`;}).join('');
   let btns = done
     ? `<button class="btn btn-done" data-act="open" data-s="${sid}">Done ✓ · view or add</button>`
     : draft ? `<button class="btn btn-primary" data-act="open" data-s="${D.draft.sessionId}">Continue ${esc(S[D.draft.sessionId].name)}</button>`
@@ -961,6 +967,8 @@ function openSession(sid, onDate){
 }
 // weight step for accessories: dumbbells go up 2kg, kettlebells 4kg, cables, machines and bars 2.5kg
 function stepOf(it){ const n=(it.name||'')+' '+(it.id||''); if(/kettlebell|kbswing/i.test(n)) return 4; if(/dumbbell|\bDB\b|dbpress|csrow|inclinedb|revlunge|bss|inclinecurl|hammer|latraise/i.test(n) && !/cable|machine/i.test(n)) return 2; return 2.5; }
+// the weight the session screen will suggest for the first set (used on the Today card)
+function planW(it){ if(it.type==='c'||it.type==='t') return null; const saved=D.draft; if(!D.draft) D.draft={editTs:null}; try{ return prefill(it,0); }catch(e){ return null; } finally{ D.draft=saved; } }
 function prefill(it,i){
   const b=block(), sp=spec(it), last=lastOf(it, D.draft.editTs, !b.deload && !it.wk && !isRehabItem(it));
   if(!last){ const o=oldLift(it); if(o) return {w:o.start,r:sp.rt||'',hint:'Starting at '+Math.round((it.pct||0.5)*100)+'% of your old '+o.w+' kg'}; return {w:'',r:sp.rt||'',s:it.type==='t'?(sp.rt||''):'',hint:''}; }
