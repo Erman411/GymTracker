@@ -451,7 +451,7 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 16 Dec 2026 (app redesign). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 16 Dec 2026 (works offline). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -1784,6 +1784,7 @@ $('import').addEventListener('change', e=>{
 });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden && $('rest').classList.contains('show')) tickRest(); if(!document.hidden && Date.now()-SYNC.lastPull>15000) syncPull(); });
 window.addEventListener('online',()=>syncPull());
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
 rescueDraft();
 tab('home');
