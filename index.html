@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#EEF0F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1114" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Training">
 <title>Training</title>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1">
@@ -12,19 +16,21 @@
 
 <style>
 :root{
-  --bg:#F2F3F5;--surface:#FFFFFF;--surface2:#F6F7F9;--line:#E2E5EA;
-  --ink:#111418;--muted:#5E6570;--faint:#9AA1AC;
-  --accent:#2C5BFF;--accent-ink:#FFFFFF;--accent-soft:#E9EEFF;
-  --good:#18865A;--good-soft:#E2F4EB;--pb:#A86A0C;--pb-soft:#FCF1DC;
-  --warn:#9A4A06;--warn-soft:#FDEFDD;--danger:#C62828;
-  --r-lg:20px;--r-md:14px;--r-sm:10px;
+  --bg:#EEF0F3;--surface:#FFFFFF;--surface2:#F3F4F7;--line:#E1E4E9;
+  --ink:#15181C;--muted:#5C636E;--faint:#99A0AA;
+  --accent:#2E6BFF;--accent-ink:#FFFFFF;--accent-soft:#E6EDFF;
+  --good:#1E9A55;--good-soft:#E1F4E9;--pb:#B07209;--pb-soft:#FCF1DC;
+  --warn:#A3530A;--warn-soft:#FDEFDD;--danger:#E5484D;
+  --r-lg:18px;--r-md:14px;--r-sm:11px;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#0D0F12;--surface:#171A1F;--surface2:#1E2228;--line:#2A2F37;
-  --ink:#EEF0F3;--muted:#9AA1AC;--faint:#646B76;
-  --accent:#7B93FF;--accent-ink:#0D0F12;--accent-soft:#1D2542;
-  --good:#40C98B;--good-soft:#132A20;--pb:#F2B84B;--pb-soft:#2B2413;
-  --warn:#F2A541;--warn-soft:#2A2010;--danger:#FF6B6B;
+  --bg:#0F1114;--surface:#1A1D22;--surface2:#23272E;--line:#2C3139;
+  --ink:#ECEEF1;--muted:#9CA3AD;--faint:#646B76;
+  --accent:#4D82FF;--accent-ink:#FFFFFF;--accent-soft:#1A2440;
+  --good:#34C474;--good-soft:#12291C;--pb:#F2B84B;--pb-soft:#2B2413;
+  --warn:#F2A541;--warn-soft:#2A2010;--danger:#FF6369;
 }}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -85,7 +91,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--su
 .stat-v small{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px}
 .stat-l{font-size:13px;color:var(--muted);margin-top:4px}
 .stat-d{font-size:12px;margin-top:2px;color:var(--faint)}
-.up{color:var(--danger)}.down{color:var(--good)}
+.up{color:var(--muted)}.down{color:var(--good)}
 
 .field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
 .field span{font-size:12px;color:var(--muted);font-weight:500}
@@ -284,6 +290,44 @@ select.in{background-image:none}
   .day-chip b{font-size:12px;font-weight:600}.day-chip small{font-size:11px;color:var(--muted)}
   .day-chip.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}.day-chip.on small{color:var(--accent-ink)}
 
+/* ===== App feel ===== */
+.card,.stat,.ex,.hist,.acc{border:none}
+.ex.complete{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--good) 55%,transparent)}
+.btn-quiet,.in,.tick,.opt button,.chips button,.swap-opt,.wu-box,.rating button,.seg{border-color:transparent}
+.num,.stat-v,.today-name,.pl-time,#rest .rt,.tl-row b,.pb-v,.dbig,.ex-count,.set .in,.block-chip{font-family:var(--round)}
+.h-title{font-size:34px;font-weight:750;letter-spacing:-.8px;transition:font-size .22s ease,letter-spacing .22s ease}
+header{transition:background .2s ease,box-shadow .2s ease;position:relative;z-index:5}
+header.compact{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);box-shadow:0 .5px 0 var(--line)}
+header.compact .h-title{font-size:20px;letter-spacing:-.3px}
+header.compact .h-sub{display:none}
+nav{background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-top:none;box-shadow:0 -.5px 0 var(--line);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.nav-btn{font-size:10.5px;font-weight:600;letter-spacing:.1px}
+.nav-btn.on svg{stroke-width:2.2}
+body[data-view="session"] nav,body[data-view="routine"] nav{transform:translateY(110%)}
+body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
+.view.enter{animation:sheet .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+.btn,.nav-btn,.tick,.chips button,.opt button,.seg button,.rating button,.swap-opt,.wu-row,.mi,.then,.acc-h,.hist,.day-chip,.link{transition:transform .12s ease,opacity .12s ease,background-color .15s ease}
+.btn:active,.tick:active,.chips button:active,.opt button:active,.rating button:active,.swap-opt:active,.then:active,.day-chip:active{transform:scale(.97)}
+.nav-btn:active,.acc-h:active,.hist:active,.wu-row:active,.mi:active,.link:active{opacity:.6}
+.btn{border-radius:14px;padding:15px}
+.set .in{font-size:17px;font-weight:600;padding:11px 8px}
+.tick{height:44px;border-radius:12px}
+/* today: the session card is the one bold thing */
+.today{background:color-mix(in srgb,var(--c) 16%,var(--surface));padding:20px 20px 18px}
+.today::before{display:none}
+.today-day{font-weight:600;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.today-name{font-size:38px;letter-spacing:-1.2px;margin-top:2px}
+.today-list{margin:14px 0 6px;font-size:15px;line-height:1.35;color:var(--ink)}
+.today-list .tl-row{padding:9px 0;border-top:.5px solid color-mix(in srgb,var(--c) 22%,var(--line))}
+.today-list .tl-row:first-child{border-top:none}
+.today-list .tl-row b{font-size:17px}
+.week{gap:2px}
+.wd i{width:32px;height:32px;font-size:13px}
+.stat{padding:14px 15px}
+.stat-v{font-size:28px}
+@media (prefers-reduced-motion:reduce){.view.enter{animation:none}.h-title,header,nav{transition:none}.btn:active,.tick:active{transform:none}}
+
 /* ===== Desktop / laptop browsers ===== */
 @media (hover:hover){
   .btn:hover{filter:brightness(.97)}
@@ -304,6 +348,10 @@ select.in{background-image:none}
   .h-row,.wrap{max-width:1080px}
   .h-title{font-size:32px}
   #rest{left:calc(50% + 116px);bottom:24px;width:min(528px,calc(100% - 300px))}
+  body[data-view="session"] nav,body[data-view="routine"] nav{transform:none}
+  header.compact{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  header.compact .h-title{font-size:32px}
+  header.compact .h-sub{display:block}
 }
 @media (min-width:1000px){
 
@@ -379,7 +427,7 @@ select.in{background-image:none}
     <section class="view" id="v-settings">
       <div class="card">
         <h3>Current phase</h3>
-        <div class="sub">Move on when you hit each phase's target. The Diet tab and Progress targets follow whichever phase you pick.</div>
+        <div class="sub">Move on when you hit each phase's target. Progress targets follow whichever phase you pick.</div>
         <div class="swap-list" id="s-phases" style="margin-top:12px"></div>
       </div>
       <div class="card" id="s-rehab"></div>
@@ -403,7 +451,7 @@ select.in{background-image:none}
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 15 Dec 2026 (weights on Today, no Diet tab). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 16 Dec 2026 (app redesign). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -830,11 +878,15 @@ function oldLift(it){ if(!it.old) return null; const l=lastFor(it.old,null,true)
 
 /* ============ HEADER / TABS ============ */
 let TAB='home';
+document.addEventListener('DOMContentLoaded',()=>{ const m=document.querySelector('main'), h=document.querySelector('header'); if(m&&h) m.addEventListener('scroll',()=>h.classList.toggle('compact',m.scrollTop>28),{passive:true}); });
 function header(title,sub,back){
   const b=block();
   const chip = TAB==='home' && !back ? `<span class="block-chip${b.deload?' deload':''}">${b.deload?'Deload week':'Week '+b.week+' of 6'}</span>` : '';
   const bk = back==='session' ? `<button class="h-back" data-act="open" data-s="${CUR}">‹ Back to session</button>` : back ? `<button class="h-back" data-act="tab" data-t="${back}">‹ Back</button>` : '';
   $('hdr').innerHTML = `<div>${bk}<div class="h-title">${esc(title)}</div>${sub?`<div class="h-sub">${esc(sub)}</div>`:''}</div>${chip}`;
+  const prev=document.body.dataset.view; document.body.dataset.view=TAB;
+  document.querySelector('header').classList.remove('compact');
+  if((TAB==='session'||TAB==='routine') && prev!==TAB){ const v=document.querySelector('.view.on'); if(v){ v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); } }
 }
 function tab(t){
   if(TAB==='routine') plStop();
@@ -1198,7 +1250,7 @@ const PHASES = [
    aim:'Get to about 74kg at 12–13% body fat',
    scale:'Weekly scale average drops about 0.25–0.75kg a week.',
    train:'Train the plan as it is. Keep the weights heavy: drop reps before you drop weight.',
-   food:'About 2,250 kcal and 150–170g protein a day, weighed and logged in the Diet tab.',
+   food:'About 2,250 kcal and 150–170g protein a day, same food each day, weighed.',
    fix:'Flat for 2 weeks? Oats down to 25g and no peanut butter (about 150–200 kcal less). Losing more than 0.8kg a week? Add ½ pack of rice on leg days.'},
   {n:2,name:'Lean build',short:'Add muscle slowly',w:82,bf:15,time:'About 12–18 months',kcal:2950,
    aim:'Build up slowly to about 82kg, keeping body fat at 15% or under',
@@ -1268,7 +1320,7 @@ function rehabCard(){
   const r=D.settings.rehab||{}, on=!!r.on, ph=rehabPhase(), ck=r.checks||{};
   const passed=RETURN_CHECKS.filter(([k])=>ck[k]).length;
   let h=`<div class="ex-h"><div><h3>Hamstring rehab mode</h3><div class="sub">${on?'On since '+esc(fmt(r.start||today(),{day:'numeric',month:'short'}))+'. Leg days, Friday and Saturday become rehab sessions; Sunday is a rest day; no sprints; 1 extra set on main upper-body lifts.':'Off. Turn it on to swap leg days, running and football for a step-by-step rehab plan. Your normal programme comes back when you turn it off.'}</div></div></div>
-    <button class="btn ${on?'btn-quiet':'btn-primary'}" style="margin-top:12px" data-act="rehab-toggle">${on?'Turn off: back to the normal plan':'Turn on rehab mode'}</button>`;
+    <button class="btn btn-quiet" style="margin-top:12px" data-act="rehab-toggle">${on?'Turn off: back to the normal plan':'Turn on rehab mode'}</button>`;
   if(on){
     h+=`<div class="sec" style="margin:16px 0 6px">Phase</div><div class="swap-list">${REHAB_PHASES.map(x=>`<button class="swap-opt ${x.n===ph?'on':''}" data-act="rehab-phase" data-n="${x.n}"><span>${x.n}. ${x.name}<em>${esc(x.what)}</em></span><span>${esc(x.when)}</span></button>`).join('')}</div>
       <p class="hint" style="margin:6px 2px 0">Rule for every phase: pain 3/10 or below during exercise, and back to normal by the next morning. If not, drop back a phase.</p>
@@ -1639,7 +1691,7 @@ document.addEventListener('click', e=>{
     if(!set.done){
       if(it.type==='t'){ if(!(+set.s>0)){ toast('Enter the seconds held'); return; } }
       else { if(set.w===''||set.w==null){ if(it.type==='bw') set.w=0; else { toast('Enter the weight (0 for bodyweight)'); return; } } if(!(+set.r>0)){ toast('Enter your reps'); return; } }
-      set.done=true;
+      set.done=true; try{ navigator.vibrate && navigator.vibrate(12); }catch(e){}
       if(it.type!=='t') D.draft.items[it.id].sets.forEach((x,j)=>{ if(j>i && !x.done && (x.w===''||x.w==null)) x.w=set.w; });
       const st=D.draft.items[it.id]; const n=st.sets.length; const next=st.sets.findIndex(x=>!x.done);
       if(D.draft.date===today()) startRest(it.rest, next===-1 ? 'Rest, then next exercise' : 'Rest before set '+(next+1));
