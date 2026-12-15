@@ -328,6 +328,26 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
 .stat-v{font-size:28px}
 @media (prefers-reduced-motion:reduce){.view.enter{animation:none}.h-title,header,nav{transition:none}.btn:active,.tick:active{transform:none}}
 
+/* ===== Polish pass ===== */
+#rest{background:color-mix(in srgb,var(--surface2) 82%,transparent);color:var(--ink);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 .5px var(--line);border-radius:18px}
+#rest .rl{color:var(--muted);opacity:1}
+#rest button{color:var(--accent);background:var(--accent-soft);border-radius:10px}
+#rest.over .rt{color:var(--good)}
+.ex-note.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.ex-last{color:var(--muted)}
+.hist-group{background:var(--surface);border-radius:var(--r-lg);overflow:hidden}
+.hist-group .hist{background:none;border-radius:0;margin:0;padding:13px 16px;border-top:.5px solid var(--line);cursor:pointer}
+.hist-group .hist:first-child{border-top:none}
+.hist-n{display:flex;align-items:center;gap:9px}
+.hist-dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.hist-s{padding-left:18px}
+.hist-d{display:flex;align-items:center;gap:8px}
+.chev{font-size:20px;line-height:1;color:var(--faint);transition:transform .2s ease}
+.hist.open .chev{transform:rotate(90deg)}
+.hist-body{border-top:none;margin-left:18px}
+.hist-ex span:first-child{color:var(--ink)}
+.list-row .m{max-width:62%}
+
 /* ===== Desktop / laptop browsers ===== */
 @media (hover:hover){
   .btn:hover{filter:brightness(.97)}
@@ -451,7 +471,7 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 16 Dec 2026 (works offline). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 16 Dec 2026 (design polish). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -867,6 +887,11 @@ function toast(m,pb){const t=$('toast');t.textContent=m;t.className=pb?'pb show'
 const TICK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function better(a,b){ if(!a) return false; if(!b) return true; if(a.s!=null) return a.s>(b.s||0); return a.w>b.w || (a.w===b.w && a.r>b.r); }
 function bestSet(sets){ return (sets||[]).reduce((b,s)=>better(s,b)?s:b,null); }
+function fmtSets(id,sets){ if(!sets||!sets.length) return ''; if(sets[0].s!=null) return sets.map(x=>fmtSet(id,x)).join(', ');
+  const t=(ALL[id]||{}).type, wl=w=>t==='bw'?(w>0?'+'+w+' kg':'bodyweight'):w+' kg', out=[]; let i=0;
+  while(i<sets.length){ let j=i; while(j+1<sets.length && +sets[j+1].w===+sets[i].w && +sets[j+1].r===+sets[i].r) j++;
+    const n=j-i+1; out.push((n>1?n+' × ':'')+sets[i].r+(n>1?'':' reps')+' @ '+wl(sets[i].w)); i=j+1; }
+  return out.join(', '); }
 function fmtSet(id,s){ if(!s) return ''; if(s.s!=null) return s.s+' sec'; const t=(ALL[id]||{}).type; if(t==='bw') return (s.w>0?'+'+s.w+' kg':'BW')+' × '+s.r; return s.w+' kg × '+s.r; }
 function lastOf(it,exceptTs,skipDeload){ return lastFor(it.id,exceptTs,skipDeload) || (it.from ? lastFor(it.from,exceptTs,skipDeload) : null) || (skipDeload ? lastOf(it,exceptTs,false) : null); }
 // skipDeload: ignore sessions logged in a deload week, so the week after a deload picks up the pre-deload weights
@@ -1050,7 +1075,7 @@ function renderSession(){
     if(it.type==='c'){
       h+=`<div class="ex ${st.done?'complete':''}" id="ex-${it.id}">
         <div class="ex-h"><div><div class="ex-name">${esc(it.name)}</div></div></div>
-        ${it.note?`<div class="ex-note">${esc(it.note)}</div>`:''}
+        ${it.note?`<div class="ex-note clamp" data-act="note">${esc(it.note)}</div>`:''}
         <div class="cardio ${st.done?'on':''}"><div class="rx">${esc(rx(it))}</div><button class="tick" data-act="cdone" data-id="${it.id}">${TICK}<span>${st.done?'Done':'Mark done'}</span></button></div>
         ${it.link?`<button class="link" style="margin-top:8px" data-act="goto-mob" data-m="${it.link}">Open the flow</button>`:''}
       </div>`;
@@ -1065,9 +1090,9 @@ function renderSession(){
     h+=`<div class="ex ${doneN>=n?'complete':''}" id="ex-${it.id}">
       <div class="ex-h"><div><div class="ex-name">${esc(it.name)}${it.main?' <span style="font-size:12px;font-weight:600;color:var(--accent)">Main lift</span>':''}${it.warm?' <span style="font-size:12px;font-weight:600;color:var(--faint)">Warm-up</span>':''}</div><div class="ex-target">${n} × ${esc(sp.reps)}</div></div><div class="ex-count num">${doneN}/${n}</div></div>
       ${SUBS[p.id]?`<div class="swap-row">${it!==p?`<span class="swap-tag">Instead of ${esc(p.name)}</span>`:'<span></span>'}<button class="link" data-act="swapopen" data-id="${p.id}">${SWAPOPEN===p.id?'Close':(it!==p?'↻ Change':'↻ Swap')}</button></div>${SWAPOPEN===p.id?swapPicker(p,it):''}`:''}
-      ${it.note?`<div class="ex-note">${esc(it.note)}</div>`:''}
+      ${it.note?`<div class="ex-note clamp" data-act="note">${esc(it.note)}</div>`:''}
       ${(()=>{const o=oldLift(it);return o?`<div class="ex-last num">Before the injury (${fmt(o.date,{day:'numeric',month:'short'})}): ${o.w} kg. ${Math.round((it.pct||0.5)*100)}% = ${o.start} kg</div>`:''})()}
-      ${last?`<div class="ex-last num">Last time (${fmt(last.date,{day:'numeric',month:'short'})}): ${last.sets.map(x=>fmtSet(it.id,x)).join(', ')}</div>`:'<div class="ex-last">First time: pick a weight you could do 2–3 more reps with.</div>'}
+      ${last?`<div class="ex-last num">Last time, ${fmt(last.date,{day:'numeric',month:'short'})}: ${fmtSets(it.id,last.sets)}</div>`:'<div class="ex-last">First time: pick a weight you could do 2–3 more reps with.</div>'}
       ${first.hint && doneN===0?`<div class="ex-hint">${esc(first.hint)}</div>`:''}
       ${it.alt?`<div class="ex-alt">${esc(it.alt)}</div>`:''}
       <div class="sets">
@@ -1207,7 +1232,7 @@ function pLifts(){
     <div class="stats"><div class="stat"><div class="stat-v num" style="font-size:22px">${pb?fmtSet(LIFT,pb):'–'}</div><div class="stat-l">Best set</div><div class="stat-d">${pb?fmt(pb.date):''}</div></div>
     <div class="stat"><div class="stat-v num">${hist.length}</div><div class="stat-l">Sessions logged</div></div></div>
     <div class="card"><h3>Top set over time</h3><div class="sub">${ALL[LIFT].type==='t'?'Seconds':useReps?'Reps':'Weight (kg)'}</div><canvas id="c-lift" style="margin-top:10px"></canvas></div>
-    <div class="card"><h3>History</h3><div style="margin-top:6px">${[...hist].reverse().slice(0,10).map(h=>`<div class="list-row"><span>${fmt(h.date)}</span><span class="m num" style="text-align:right">${h.items[LIFT].sets.map(x=>fmtSet(LIFT,x)).join(', ')}</span></div>`).join('')}</div></div>`;
+    <div class="card"><h3>History</h3><div style="margin-top:6px">${[...hist].reverse().slice(0,10).map(h=>`<div class="list-row"><span>${fmt(h.date)}</span><span class="m num" style="text-align:right">${fmtSets(LIFT,h.items[LIFT].sets)}</span></div>`).join('')}</div></div>`;
   chart($('c-lift'), pts, null);
 }
 function pTests(){
@@ -1232,16 +1257,17 @@ function pHistory(){
   $('p-history').innerHTML=list.slice(0,80).map(h=>{
     const ids=Object.keys(h.items); const setsN=ids.reduce((a,id)=>a+(h.items[id].sets?h.items[id].sets.length:0),0);
     const summary = h.football ? `${h.football.mins||'–'} min${h.football.feel?' · 2nd half '+h.football.feel+'/5':''}` : h.sessionId==='rest' ? 'Rest day' : `${ids.length} exercises${setsN?' · '+setsN+' sets':''}`;
-    return `<div class="hist" id="h-${h.ts}">
-      <div class="hist-top"><div class="hist-n">${esc(h.name)}</div><div class="hist-d">${fmt(h.date)}</div></div>
+    const col=(S[h.sessionId]&&S[h.sessionId].color)||(h.football?'var(--good)':'var(--faint)');
+    return `<div class="hist" id="h-${h.ts}" data-act="toggle-hist" data-ts="${h.ts}" style="--c:${col}">
+      <div class="hist-top"><div class="hist-n"><i class="hist-dot"></i>${esc(h.name)}</div><div class="hist-d">${fmt(h.date)}<span class="chev">›</span></div></div>
       <div class="hist-s">${summary}</div>
       <div class="hist-body">
-        ${ids.map(id=>`<div class="hist-ex"><span>${esc(exName(id))}</span><span class="num">${h.items[id].sets?h.items[id].sets.map(x=>fmtSet(id,x)).join(', '):'Done'}</span></div>`).join('')}
+        ${ids.map(id=>`<div class="hist-ex"><span>${esc(exName(id))}</span><span class="num">${h.items[id].sets?fmtSets(id,h.items[id].sets):'Done'}</span></div>`).join('')}
         ${h.note?`<div class="hist-s" style="margin-top:6px;font-style:italic">“${esc(h.note)}”</div>`:''}
         <div class="hist-actions">${h.date>=ds(new Date(Date.now()-14*864e5))&&!h.old&&S[h.sessionId]?`<button class="link" data-act="open" data-s="${h.sessionId}" data-d="${h.date}">Edit</button>`:''}<button class="link red" data-act="del-hist" data-ts="${h.ts}">Delete</button></div>
       </div>
-      <button class="link" style="margin-top:6px;font-size:13px" data-act="toggle-hist" data-ts="${h.ts}">Details</button>
     </div>`;}).join('');
+  $('p-history').classList.add('hist-group');
 }
 
 /* ============ PHASES ============ */
@@ -1721,6 +1747,7 @@ document.addEventListener('click', e=>{
   else if(dietAct(a,el)){}
   else if(a==='food'){ const f=foodDay(today()), k=el.dataset.k, v=el.dataset.v; f[k] = f[k]===(v==='1'?true:v) ? null : (v==='1'?true:v); save(); diet(); }
   else if(a==='pseg') progress(el.dataset.p);
+  else if(a==='note') el.classList.toggle('clamp');
   else if(a==='toggle-hist') $('h-'+el.dataset.ts).classList.toggle('open');
   else if(a==='del-hist'){ if(confirm('Delete this session? This can’t be undone.')){ D.history=D.history.filter(h=>h.ts!==+el.dataset.ts); recalcPBs(); save(); pHistory(); toast('Deleted'); } }
   else if(a==='save-body'){
