@@ -350,6 +350,14 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
 .hist-ex span:first-child{color:var(--ink)}
 .list-row .m{max-width:62%}
 
+/* sprint speed guide */
+.guide{background:var(--surface2);border-radius:var(--r-md);padding:6px 14px 10px;margin:8px 0 10px}
+.g-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border-top:.5px solid var(--line);font-size:14px}
+.g-row:first-child{border-top:none}
+.g-row span{color:var(--muted);white-space:nowrap}
+.g-row b{font-weight:650;text-align:right}
+.g-tip{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
+
 /* ===== Desktop / laptop browsers ===== */
 @media (hover:hover){
   .btn:hover{filter:brightness(.97)}
@@ -473,7 +481,7 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 16 Dec 2026 (tab bar fix). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 16 Dec 2026 (sprint speed guide). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -539,7 +547,7 @@ const S = {
     {id:'cablelat',name:'Cable lateral raise',type:'w',sets:4,reps:'12–15',rt:15,rest:60},
     {id:'bbcurl',name:'Barbell curl',type:'w',sets:3,reps:'10–12',rt:12,rest:0,note:'Superset: go straight into rope pushdown.'},
     {id:'pushdown',name:'Rope pushdown',type:'w',sets:3,reps:'10–12',rt:12,rest:60},
-    {id:'wed_int',name:'Sprint intervals',type:'c',rx:'wedInt',note:'Bike: level 13 hard, level 4 easy. Push 95+ rpm on the hard rounds and watch the watts during them (aim 250+), not the average at the end.'},
+    {id:'wed_int',name:'Sprint intervals',type:'c',rx:'wedInt'},
   ]},
   lowerB:{name:'Lower B',focus:'Hinge + football-proofing',color:'#2E9E4F',stretch:'lower',pre:true,items:[
     {id:'copen',name:'Copenhagen plank',type:'t',wk:'copen',rest:45,warm:true,note:'Side plank with your top leg on a bench, bottom leg hanging. Log seconds per side.'},
@@ -878,6 +886,15 @@ function block(on){
   return {week: w%6+1, block: Math.floor(w/6)+1, deload: w%6===5};
 }
 function nextDeload(){ const d=mondayOf(new Date()); for(let i=0;i<8;i++){ const x=new Date(d); x.setDate(d.getDate()+i*7); const k=ds(x), bb=block(k); if(bb.deload||bb.skipped) return k; } return null; }
+const HAM_NOTE='Hamstring: stop and finish on the bike if you feel any pull or tightness at the back of the thigh. Build back to your pre-injury 15 kph by 0.5 kph a week only while it stays quiet.';
+function guideOf(it){
+  if(it.rx!=='wedInt') return null;
+  const w=block().week, kind=[0,'bike','bike','t30','t30','t20','bike'][w]||'bike';
+  if(kind==='bike') return {rows:[['Warm-up','2 min easy, level 4'],['Hard','Level 13 · 95+ rpm · aim 250+ watts'],['Easy','Level 4 · slow spin']],tip:'Watch the watts during the hard rounds, not the average at the end. If 95+ rpm at level 13 feels manageable for the whole round, try 14 next time.'};
+  const hard = kind==='t20' ? '14–14.5 kph (8.7–9 mph)' : '13.5–14 kph (8.4–8.7 mph)';
+  return {rows:[['Warm-up','2 min jog, 8 kph (5 mph)'],['Sprint',hard],['Easy','Walk 6 kph (3.7 mph)'],['Incline','1% the whole time']],
+    tip:(kind==='t20'?'Start rounds 1–3 at 14 kph; go 14.5 only if your hamstring feels completely normal. ':'Start at 13.5 kph; go 14 from round 3 if it feels fine. ')+'Press the speed button 5 seconds early and count from when the belt is up to speed. Walk the easy part; don\'t jump onto the side rails. '+HAM_NOTE};
+}
 const rx = it => { const b=block(); return RX[it.rx] ? RX[it.rx](b.week,b.block) : it.rx; };
 const isRehabItem = it => /^r_/.test(it.id||'');
 function spec(it){ const b=block(); if(it.wk) return WK[it.wk](b.week); if(isRehabItem(it)) return {sets:it.sets, reps:it.reps, rt:it.rt}; return {sets:b.deload?2:(it.sets + (rehabOn() && it.main ? 1 : 0)), reps:it.reps, rt:it.rt}; }
@@ -1078,6 +1095,7 @@ function renderSession(){
       h+=`<div class="ex ${st.done?'complete':''}" id="ex-${it.id}">
         <div class="ex-h"><div><div class="ex-name">${esc(it.name)}</div></div></div>
         ${it.note?`<div class="ex-note clamp" data-act="note">${esc(it.note)}</div>`:''}
+        ${(()=>{const g=guideOf(it);return g?`<div class="guide">${g.rows.map(r=>`<div class="g-row"><span>${esc(r[0])}</span><b class="num">${esc(r[1])}</b></div>`).join('')}<div class="g-tip">${esc(g.tip)}</div></div>`:'';})()}
         <div class="cardio ${st.done?'on':''}"><div class="rx">${esc(rx(it))}</div><button class="tick" data-act="cdone" data-id="${it.id}">${TICK}<span>${st.done?'Done':'Mark done'}</span></button></div>
         ${it.link?`<button class="link" style="margin-top:8px" data-act="goto-mob" data-m="${it.link}">Open the flow</button>`:''}
       </div>`;
