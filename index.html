@@ -481,7 +481,7 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 16 Dec 2026 (sprint speed guide). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 16 Dec 2026 (stretch update). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -534,7 +534,7 @@ const S = {
     {id:'slcalf',name:'Single-leg calf raise',type:'bw',sets:2,reps:'12 each leg',rt:12,rest:45,warm:true,note:'Hold a wall for balance. Up on your toes, 3 seconds down, full stretch at the bottom. Hold a dumbbell once 12 is easy.'},
     {id:'kbswingh',name:'Kettlebell swing (heavy)',type:'w',sets:3,reps:'6',rt:6,rest:90,from:'slam',note:'Heavier than Thursday, fewer reps. Snap the hips, every rep fast. Stop the set when the speed drops.'},
     {id:'squat',name:'Back squat',type:'w',bar:true,sets:4,reps:'5',rt:5,rest:150,inc:5,main:true,note:'Heels on small plates if your ankles need it.'},
-    {id:'rdl',name:'Romanian deadlift',type:'w',sets:3,reps:'8',rt:8,rest:120},
+    {id:'rdl',name:'Romanian deadlift',type:'w',sets:3,reps:'8',rt:8,rest:120,note:'First warm-up set: empty bar, slow. Push your hips back, bar close to your legs, and stop the moment your back starts to round. That point is your range for today.'},
     {id:'revlunge',name:'Dumbbell reverse lunge',type:'w',sets:3,reps:'8 each leg',rt:8,rest:90},
     {id:'legcurl',name:'Leg curl',type:'w',sets:3,reps:'10–12',rt:12,rest:60,note:'Hamstrings: bend the knee, heel towards your glutes.'},
     {id:'hlr',name:'Leg raise (any level)',type:'bw',sets:3,reps:'10–15',rt:15,rest:60,note:'Work up the levels: reverse crunch → captain\'s chair knee raise → hanging knee raise → hanging leg raise. Move up once 3 × 15 is clean. Swap to log the level you did.'},
@@ -687,22 +687,22 @@ const LIB = {
   slump:{n:'Seated nerve glide',t:'Hamstring nerve, back of the leg',c:['Sit on a table or bed edge, hands behind your back','Straighten one knee while looking up','Bend it again while looking down','Smooth and gentle: never hold at the end'],x:'Pushing into tingling or pain'},
   halfsplit:{n:'Kneeling half split',t:'Hamstrings, calves',hold:1,c:['Kneel, then slide one leg straight out in front, heel down','Hands on blocks or the floor either side','Keep your back long and hinge forward from the hips','Toes up toward you'],x:'Rounding your back to reach further'},
   worlds:{n:"World's greatest stretch",t:'Hips, hamstrings, upper back',c:['Step into a long lunge','Drop the inside elbow toward the front instep','Rotate that arm up to the ceiling','Push the hips back to straighten the front leg, then swap']},
+  tspine:{n:'Upper-back extension on a bench',t:'Upper back, posture',c:['Kneel facing a bench, elbows on it, hands together behind your head','Sit your hips back towards your heels','Let your chest sink towards the floor, arching the upper back','Breathe out as you sink, then ease back up'],x:'Arching from the lower back instead'},
   shuttles:{n:'Direction changes',t:'Cutting and turning',c:['Short sharp shuttles, plant and change direction']},
 };
 const ROUTINES = {
-  lower:{title:'Lower body stretch',when:'After Tue, Thu and Fri',g:'after',steps:[{s:'couch',t:45,sides:1},{s:'hamfold',t:30,sides:1,parts:['Round 1','Round 2']},{s:'pigeon',t:45,sides:1},{s:'calf',t:30,sides:1,parts:['Straight knee','Bent knee']},{s:'deepsquat',t:60}]},
-  upper:{title:'Upper body stretch',when:'After Mon and Wed',g:'after',steps:[{s:'doorpec',t:30,sides:1,parts:['Elbow low','Elbow at shoulder height','Elbow high']},{s:'crossbody',t:30,sides:1},{s:'ohtri',t:30,sides:1},{s:'thread',t:45,sides:1},{s:'lathang',t:30,parts:['Hang 1','Hang 2']}]},
+  lower:{title:'Lower body stretch',when:'After Tue, Thu and Fri',g:'after',steps:[{s:'kneewall',r:'15 each side'},{s:'couch',t:45,sides:1},{s:'hamfold',t:45,sides:1,parts:['Round 1','Round 2']},{s:'pigeon',t:45,sides:1},{s:'calf',t:45,sides:1,parts:['Straight knee','Bent knee']},{s:'deepsquat',t:60}]},
+  upper:{title:'Upper body stretch',when:'After Mon and Wed',g:'after',steps:[{s:'doorpec',t:30,sides:1,parts:['Elbow low','Elbow at shoulder height']},{s:'crossbody',t:30,sides:1},{s:'ohtri',t:30,sides:1},{s:'tspine',r:'8 slow reps'},{s:'thread',t:30,sides:1},{s:'standham',t:45,sides:1,parts:['Round 1','Round 2']},{s:'lathang',t:30}]},
   fpost:{title:'Football cool-down',when:'After the game',g:'football',steps:[{s:'walk',t:180},{s:'quad',t:30,sides:1},{s:'couch',t:45,sides:1},{s:'standham',t:45,sides:1},{s:'sidelunge',t:30,sides:1},{s:'butterfly',t:45},{s:'pigeon',t:45,sides:1},{s:'calf',t:30,sides:1},{s:'childs',t:45}]},
   fpre:{title:'Football warm-up',when:'On the pitch before kick-off. Moving, no holds',g:'football',steps:[{s:'jog',t:180},{s:'highknees',r:'20m'},{s:'heelflicks',r:'20m'},{s:'shuffle',r:'20m each way'},{s:'carioca',r:'20m each way'},{s:'hipopen',r:'10 each leg'},{s:'hipclose',r:'10 each leg'},{s:'lungetwist',r:'10 each leg'},{s:'legswingpost',r:'10 front-back, 10 side-side, each leg'},{s:'latlunge',r:'8 each side'},{s:'buildup',r:'3 × 30m'},{s:'shuttles',r:'4 short shuttles'}]},
   flow:{title:'Saturday recovery flow',when:'Saturday, after the bike',g:'recovery',steps:[{s:'kneewall',r:'15 each side'},{s:'kneelankle',t:30,sides:1},{s:'tibraise',r:'15'},{s:'slowcalf',r:'10'},{s:'catcow',r:'10 slow reps'},{s:'thread',t:30,sides:1},{s:'hips9090',r:'10 each side'},{s:'couch',t:45,sides:1},{s:'standham',t:45,sides:1},{s:'pigeon',t:45,sides:1},{s:'doorpec',t:30,sides:1},{s:'deepsquat',t:90},{s:'lathang',t:30}]},
-  ankle:{title:'Ankle routine',when:'In the warm-up on Tue, Thu and Fri',g:'warm',steps:[{s:'kneewall',r:'15 each side'},{s:'kneelankle',t:30,sides:1},{s:'tibraise',r:'15'},{s:'slowcalf',r:'10'}]},
   rsafe:{title:'Hamstring-safe mobility',when:'Rehab phases 1–2: no hamstring stretching',g:'recovery',steps:[{s:'kneewall',r:'15 each side'},{s:'catcow',r:'10 slow reps'},{s:'thread',t:30,sides:1},{s:'couch',t:45,sides:1},{s:'doorpec',t:30,sides:1},{s:'childs',t:45}]},
-  lower2:{title:'Lower body stretch B',when:'Alternates weekly with Lower body stretch',g:'after',alt:1,steps:[{s:'lizard',t:45,sides:1},{s:'strapham',t:30,sides:1,parts:['Round 1','Round 2']},{s:'fig4',t:45,sides:1},{s:'stepcalf',t:30,sides:1},{s:'frog',t:60}]},
-  upper2:{title:'Upper body stretch B',when:'Alternates weekly with Upper body stretch',g:'after',alt:1,steps:[{s:'floorpec',t:30,sides:1},{s:'puppy',t:45},{s:'openbook',r:'8 each side'},{s:'neck',t:30,sides:1},{s:'forearm',t:30,sides:1,parts:['Palm up','Palm down']}]},
+  lower2:{title:'Lower body stretch B',when:'Alternates weekly with Lower body stretch',g:'after',alt:1,steps:[{s:'kneewall',r:'15 each side'},{s:'lizard',t:45,sides:1},{s:'strapham',t:45,sides:1,parts:['Round 1','Round 2']},{s:'halfsplit',t:45,sides:1},{s:'fig4',t:45,sides:1},{s:'kneelankle',t:45,sides:1},{s:'stepcalf',t:45,sides:1},{s:'frog',t:60}]},
+  upper2:{title:'Upper body stretch B',when:'Alternates weekly with Upper body stretch',g:'after',alt:1,steps:[{s:'floorpec',t:30,sides:1},{s:'puppy',t:45},{s:'tspine',r:'8 slow reps'},{s:'openbook',r:'8 each side'},{s:'strapham',t:45,sides:1,parts:['Round 1','Round 2']},{s:'neck',t:30,sides:1},{s:'forearm',t:30,sides:1,parts:['Palm up','Palm down']}]},
   flow2:{title:'Saturday recovery flow B',when:'Alternates weekly with Saturday recovery flow',g:'recovery',alt:1,steps:[{s:'kneewall',r:'15 each side'},{s:'tibraise',r:'15'},{s:'catcow',r:'10 slow reps'},{s:'openbook',r:'8 each side'},{s:'worlds',r:'5 each side'},{s:'lizard',t:45,sides:1},{s:'fig4',t:45,sides:1},{s:'halfsplit',t:45,sides:1},{s:'frog',t:60},{s:'floorpec',t:30,sides:1},{s:'puppy',t:45},{s:'stepcalf',t:30,sides:1},{s:'childs',t:45}]},
   rsafe2:{title:'Hamstring-safe mobility B',when:'Alternates weekly with Hamstring-safe mobility',g:'recovery',alt:1,steps:[{s:'kneewall',r:'15 each side'},{s:'openbook',r:'8 each side'},{s:'quad',t:30,sides:1},{s:'fig4',t:45,sides:1},{s:'puppy',t:45},{s:'childs',t:45}]},
-  hamflex:{title:'Hamstring flexibility',when:'Daily, any time. Gentle while in rehab phase 3',g:'recovery',steps:[{s:'legswing',r:'10 each way, each leg'},{s:'aknee',r:'10 each leg'},{s:'slump',r:'10 each leg'},{s:'strapham',t:30,sides:1,parts:['Round 1','Round 2']},{s:'halfsplit',t:30,sides:1},{s:'worlds',r:'5 each side'}]},
-  gwarm:{title:'Gym warm-up',when:'Before every session. Moving, no holds',g:'warm',steps:[{s:'easycardio',t:180},{s:'legswing',r:'10 each way, each leg'},{s:'armcircle',r:'15 each'},{s:'bwsquat',r:'10'},{s:'rampup',r:'Build to working weight'}]},
+  hamflex:{title:'Hamstring flexibility',when:'After the Sunday session. Gentle while in rehab phase 3',g:'recovery',steps:[{s:'legswing',r:'10 each way, each leg'},{s:'aknee',r:'10 each leg'},{s:'slump',r:'10 each leg'},{s:'strapham',t:45,sides:1,parts:['Round 1','Round 2']},{s:'halfsplit',t:45,sides:1},{s:'kneelankle',t:45,sides:1},{s:'worlds',r:'5 each side'}]},
+  gwarm:{title:'Gym warm-up',when:'Before every session',g:'warm',steps:[{s:'easycardio',t:180},{s:'rampup',r:'Build to working weight'}]},
 };
 const RGROUPS = [['after','After training'],['football','Football'],['recovery','Recovery'],['warm','Warm-ups (before training)']];
 // routines with a B version swap every other week (A on even weeks, B on odd)
@@ -892,7 +892,7 @@ function guideOf(it){
   const w=block().week, kind=[0,'bike','bike','t30','t30','t20','bike'][w]||'bike';
   if(kind==='bike') return {rows:[['Warm-up','2 min easy, level 4'],['Hard','Level 13 · 95+ rpm · aim 250+ watts'],['Easy','Level 4 · slow spin']],tip:'Watch the watts during the hard rounds, not the average at the end. If 95+ rpm at level 13 feels manageable for the whole round, try 14 next time.'};
   const hard = kind==='t20' ? '14–14.5 kph (8.7–9 mph)' : '13.5–14 kph (8.4–8.7 mph)';
-  return {rows:[['Warm-up','2 min jog, 8 kph (5 mph)'],['Sprint',hard],['Easy','Walk 6 kph (3.7 mph)'],['Incline','1% the whole time']],
+  return {rows:[['Warm-up','2 min jog, 8 kph (5 mph)'],['Build-ups','2 × 15 s: 60%, then 80% effort'],['Sprint',hard],['Easy','Walk 6 kph (3.7 mph)'],['Incline','1% the whole time']],
     tip:(kind==='t20'?'Start rounds 1–3 at 14 kph; go 14.5 only if your hamstring feels completely normal. ':'Start at 13.5 kph; go 14 from round 3 if it feels fine. ')+'Press the speed button 5 seconds early and count from when the belt is up to speed. Walk the easy part; don\'t jump onto the side rails. '+HAM_NOTE};
 }
 const rx = it => { const b=block(); return RX[it.rx] ? RX[it.rx](b.week,b.block) : it.rx; };
@@ -1564,7 +1564,6 @@ const WARM_CARDIO = {
   tread:{label:'Treadmill',lines:['First minute: walk 3.5mph, 1% incline','Then jog 4.5–5mph at 1%','Or brisk walk 3.5mph at 5–6% incline']},
 };
 const WARM_PICK = {upperA:['rower','Warms up your back, shoulders and arms as well as your legs'],upperB:['rower','Warms up your back, shoulders and arms as well as your legs'],lowerA:['bike','Loosens knees and hips without any impact'],lowerB:['bike','Loosens knees and hips without any impact'],engine:['tread','Easy walk into your run']};
-const WARM_ANKLE = {lowerA:1,lowerB:1,engine:1};
 const r25 = x => Math.max(2.5, Math.round(x/2.5)*2.5);
 function rampText(s){
   const p=s.items.find(i=>i.main); if(!p) return null;
@@ -1582,18 +1581,14 @@ function warmCard(sid){
   const ramp = rampText(s);
   const rows = [
     {k:'cardio',t:'Easy cardio, 3–5 min',d:'Effort 4/10: warm and breathing a bit harder, but you can still talk.',cardio:true},
-    {k:'swing',t:'Leg swings',d:'10 front-back, 10 side-side, each leg'},
-    {k:'arms',t:'Arm circles + band pull-aparts',d:'15 each'},
-    {k:'squat',t:'Bodyweight squats',d:'10'},
   ];
-  if(WARM_ANKLE[sid]) rows.push({k:'ankle',t:'Ankle routine',d:'About 4 min',ankle:true});
   const extras = s.items.filter(i=>i.warm).map(i=>eff(i).name);
   if(extras.length) rows.push({k:'extra',t:extras.join(', '),d:'The first exercise below. Log it there.'});
   if(ramp) rows.push({k:'ramp',t:'Ramp-up sets: '+ramp.name,d:ramp.steps+'. Don\'t log these.'});
   const done = rows.filter(r=>dr.warm[r.k]).length, all = done===rows.length;
   const open = dr.warmOpen!=null ? dr.warmOpen : !all;
   let h = `<div class="ex wu ${all?'complete':''}">
-    <button class="wu-head" data-act="wtog"><span><span class="ex-name">Warm-up</span><span class="ex-target" style="display:block">${all?'Done ✓':'About 8–10 min · '+done+' of '+rows.length+' done'}</span></span><span class="wu-chev ${open?'open':''}">›</span></button>`;
+    <button class="wu-head" data-act="wtog"><span><span class="ex-name">Warm-up</span><span class="ex-target" style="display:block">${all?'Done ✓':'About 5 min · '+done+' of '+rows.length+' done'}</span></span><span class="wu-chev ${open?'open':''}">›</span></button>`;
   if(open){
     h += rows.map(r=>`<div class="wu-row ${dr.warm[r.k]?'on':''}">
         <button class="wu-box" data-act="wtick" data-k="${r.k}" aria-label="Done: ${esc(r.t)}">${TICK}</button>
@@ -1601,7 +1596,6 @@ function warmCard(sid){
         ${r.cardio?`<div class="wu-pick">${Object.entries(WARM_CARDIO).map(([k,c])=>`<button class="${pick===k?'on':''}" data-act="wpick" data-k="${k}">${c.label}${WARM_PICK[sid][0]===k?' ★':''}</button>`).join('')}</div>
           <div class="wu-set">${WARM_CARDIO[pick].lines.map(esc).join('<br>')}</div>
           <div class="wu-d" style="margin-top:4px">★ Best today: ${esc(WARM_PICK[sid][1].toLowerCase())}.</div>`:''}
-        ${r.ankle?`<button class="link" style="font-size:13px;margin-top:4px" data-act="goto-mob" data-m="ankle">Start guided ankle routine</button>`:''}
         </div></div>`).join('');
   }
   return h+'</div>';
@@ -1632,7 +1626,6 @@ function mobility(){
     h+=`<div class="card today" style="--c:var(--good)"><div class="today-day">Today's stretch</div><div class="today-name" style="font-size:24px">${esc(R.title)}</div><div class="today-focus">About ${rMins(tr)} min · ${rCount(tr)} ${ROUTINES[tr].g==='football'||ROUTINES[tr].g==='warm'?'moves':'stretches'}</div>
       <div style="margin-top:14px">${doneToday(tr)?`<button class="btn btn-done" data-act="rstart" data-r="${tr}">Done today ✓ · do it again</button>`:`<button class="btn btn-primary" data-act="rstart" data-r="${tr}">Start guided routine</button>`}</div></div>`;
     const hamOK = !rehabOn() || rehabPhase()>=3;
-    if(hamOK && tr!=='hamflex') h+=`<div class="card"><div class="today-day">Daily extra · ${rMins('hamflex')} min</div><div style="font-weight:700;font-size:18px;margin-top:2px">Hamstring flexibility</div><div class="sub">${rehabOn()?'Phase 3: mild pull only, never pain.':'Every day for 6–8 weeks is what makes the range stick.'}</div><div style="margin-top:12px">${doneToday('hamflex')?'<button class="btn btn-done" data-act="rstart" data-r="hamflex">Done today ✓ · do it again</button>':'<button class="btn btn-quiet" data-act="rstart" data-r="hamflex">Start</button>'}</div></div>`;
     RGROUPS.forEach(([g,label])=>{
       h+=`<div class="sec">${label}</div>`;
       Object.entries(ROUTINES).filter(([,r])=>r.g===g).forEach(([id,r])=>{
