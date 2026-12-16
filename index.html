@@ -481,7 +481,7 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 16 Dec 2026 (ankles + slow RDLs). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 17 Dec 2026 (sprints Monday, pulldown fix). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -501,6 +501,7 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
 /* ============ PROGRAMME ============ */
 const RX = {
   monCardio:()=>'10–15 min easy bike. No running the day after football.',
+  wedBike:()=>'10–15 min easy bike, conversational pace. Lets your hamstrings recover from Tuesday.',
   friRun:(w,b)=>{
     if(w===6) return b===1 ? '15 min easy (deload)' : '20 min easy (deload)';
     if(b===1) return ['5 rounds: 3 min run / 2 min walk','5 rounds: 4 min run / 1 min walk','2 rounds: 10 min run / 2 min walk','20 min continuous','25 min continuous'][w-1];
@@ -520,7 +521,7 @@ const WK = {
 const S = {
   upperA:{name:'Upper A',focus:'Strength',color:'#2C5BFF',stretch:'upper',items:[
     {id:'bench',name:'Bench press',type:'w',bar:true,sets:4,reps:'5',rt:5,rest:150,inc:2.5,main:true},
-    {id:'pullup',name:'Pull-up or lat pulldown',type:'w',sets:4,reps:'6–8',rt:8,rest:150,main:true,note:'Log 0 kg for bodyweight pull-ups. Add weight once 4 × 8 is easy.'},
+    {id:'pullup',name:'Pull-up or lat pulldown',type:'w',sets:4,reps:'6–10',rt:10,rest:150,main:true,note:'Take 3 seconds to lower every rep. Go up only when all 4 sets hit 10. If the stack jump is too big, use the small add-on weight on the machine. For bodyweight pull-ups, log 0 kg.'},
     {id:'dbpress',name:'Seated dumbbell shoulder press',type:'w',sets:3,reps:'8–10',rt:10,rest:90},
     {id:'csrow',name:'Chest-supported dumbbell row',type:'w',sets:3,reps:'8–10',rt:10,rest:90},
     {id:'cablefly',name:'Cable fly',type:'w',sets:3,reps:'12',rt:12,rest:60,note:'Slight bend in the elbows, squeeze the chest at the middle, slow on the way back.'},
@@ -528,6 +529,7 @@ const S = {
     {id:'facepull',name:'Face pull',type:'w',sets:3,reps:'15',rt:15,rest:60},
     {id:'ohtri',name:'Overhead triceps extension',type:'w',sets:3,reps:'12',rt:12,rest:0,note:'Cable or dumbbell. Superset: go straight into incline dumbbell curl.'},
     {id:'inclinecurl',name:'Incline dumbbell curl',type:'w',sets:3,reps:'12',rt:12,rest:60,note:'Lie back on a bench at about 45°, arms hanging straight down, curl without swinging.'},
+    {id:'wed_int',name:'Sprint intervals',type:'c',rx:'wedInt'},
     {id:'mon_cardio',name:'Easy bike',type:'c',rx:'monCardio'},
   ]},
   lowerA:{name:'Lower A',focus:'Squat',color:'#0E9F8E',stretch:'lower',pre:true,items:[
@@ -547,7 +549,7 @@ const S = {
     {id:'cablelat',name:'Cable lateral raise',type:'w',sets:4,reps:'12–15',rt:15,rest:60},
     {id:'bbcurl',name:'Barbell curl',type:'w',sets:3,reps:'10–12',rt:12,rest:0,note:'Superset: go straight into rope pushdown.'},
     {id:'pushdown',name:'Rope pushdown',type:'w',sets:3,reps:'10–12',rt:12,rest:60},
-    {id:'wed_int',name:'Sprint intervals',type:'c',rx:'wedInt'},
+    {id:'wed_bike',name:'Easy bike',type:'c',rx:'wedBike'},
   ]},
   lowerB:{name:'Lower B',focus:'Hinge + football-proofing',color:'#2E9E4F',stretch:'lower',pre:true,items:[
     {id:'copen',name:'Copenhagen plank',type:'t',wk:'copen',rest:45,warm:true,note:'Side plank with your top leg on a bench, bottom leg hanging. Log seconds per side.'},
@@ -621,7 +623,10 @@ function planFor(dow){
 const footballOff = () => !!(D && D.settings && D.settings.footballOff);
 // items for a session, adjusted for rehab mode
 function itemsOf(sid){
-  const s=S[sid]; if(!rehabOn()) return s.items;
+  let s=S[sid];
+  // sprints sit on Monday while football is paused (fresh legs); with football on, the match is the week's sprinting
+  let items = sid==='upperA' ? s.items.filter(i=> footballOff() ? i.id!=='mon_cardio' : i.id!=='wed_int') : s.items;
+  if(!rehabOn()) return items; s={items};
   return s.items.filter(i=> i.id!=='wed_int' && !(i.id==='mon_cardio' && rehabPhase()===1));
 }
 const RETURN_CHECKS = [
