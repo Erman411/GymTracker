@@ -481,7 +481,7 @@ body[data-view="session"] main,body[data-view="routine"] main{padding-bottom:cal
         <div class="list-row"><div>Restore from a backup<div class="m">Replaces what's on this device</div></div><label class="link" style="cursor:pointer">Import<input type="file" accept=".json,application/json" id="import" hidden></label></div>
         <div class="list-row"><div style="color:var(--danger)">Delete all data<div class="m">Can't be undone</div></div><button class="link red" data-act="clear">Delete</button></div>
       </div>
-      <p class="hint">Version 17 Dec 2026 (sprints Monday, pulldown fix). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
+      <p class="hint">Version 17 Dec 2026 (skip deload fix). Saved on this device, and in the cloud once sync is connected. On iPhone, open the page in Safari and use Share → Add to Home Screen.</p>
     </section>
 
   </div></main>
@@ -1384,7 +1384,7 @@ function rehabCard(){
   h+=`<div class="sec" style="margin:18px 0 6px">Deload</div><div class="sub">Block ${b.block}, week ${b.week}${b.deload?' (deload this week)':b.repeat?' (repeat week)':''}. ${nd?(sk?`The deload for the week of ${dfmt(nd)} is skipped: that week repeats week 5, then a new block starts.`:`Next deload: week of ${dfmt(nd)}.`):''}${pushed?` Pushed back: the week of ${dfmt(pushed)} repeats the week before.`:''}</div>
     ${pushed?`<button class="btn btn-quiet" style="margin-top:10px" data-act="deload-unpush" data-w="${pushed}">Undo: put the deload back</button>`:''}
     ${nd && !sk && !pushed?`<button class="btn btn-quiet" style="margin-top:10px" data-act="deload-push" data-w="${nd}">Push the deload back a week</button>`:''}
-    ${nd && !pushed?`<button class="btn btn-quiet" style="margin-top:10px" data-act="deload-skip" data-w="${nd}">${sk?'Undo: keep the deload':'Skip next deload (after time off)'}</button>`:''}`;
+    ${nd && !(pushed && pushed>thisMon)?`<button class="btn btn-quiet" style="margin-top:10px" data-act="deload-skip" data-w="${nd}">${sk?'Undo: keep the deload':'Skip next deload'}</button>`:''}`;
   const fo=footballOff();
   h+=`<div class="sec" style="margin:18px 0 6px">Football</div><div class="sub">${fo?'Paused. Sunday is a light gym session: incline walk, shoulders, arms, calves and core, then the hamstring routine.':'On. Sunday is match day.'}</div>
     <button class="btn btn-quiet" style="margin-top:10px" data-act="football-toggle">${fo?'Football is back: restore Sundays':'Pause football: Sunday becomes a light gym session'}</button>`;
